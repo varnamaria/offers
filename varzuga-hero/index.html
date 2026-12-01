@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Первый экран сайта — выберите вариант</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Страница выбора варианта первого экрана для клиента (tools/offer, по образцу прайс-конструктора).
+   Палитра сайта: белый фон, текст #21383C, описания #38525A, рамки #B7C9C3, кнопка MAX — клюква #A9434B. Без скруглений */
+:root{--bg:#FFFFFF;--card:#E6EFF0;--ink:#21383C;--ink2:#38525A;--line:#587980;--sage:#B7C9C3;--berry:#A9434B;--berry-dark:#85303A;--on:#FFFDF8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink2);font:17px/1.55 "Fira Sans",system-ui,sans-serif}
+.wrap{max-width:1400px;margin:0 auto;padding-block:32px 64px;padding-inline:clamp(16px,3vw,40px);display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,48px);line-height:1.05}
+h2,.vt{font-size:clamp(22px,2.6vw,30px)}
+.vt{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);line-height:1.15}
+p{margin:0;max-width:70ch}
+.note{font-size:15px;color:var(--ink2);border-left:3px solid var(--line);padding:4px 0 4px 14px}
+.variant{border:1px solid var(--sage);display:flex;flex-direction:column}
+.variant:has(input:checked){border:2px solid var(--ink)}
+.head{display:flex;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--sage);cursor:pointer;background:var(--card)}
+.head input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--ink);flex:none}
+.head span{display:flex;flex-direction:column;gap:4px}
+.head p{font-size:16px}
+.shots{display:grid;grid-template-columns:minmax(0,1280px) minmax(0,300px);gap:16px;padding:16px;align-items:start;justify-content:start}
+.shots figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--sage)}
+.shots figcaption{font-size:14px}
+@media (max-width:1100px){.shots{grid-template-columns:1fr}.shots figure+figure{max-width:300px}}
+.send{border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:12px;max-width:760px}
+.send label{font-weight:500;color:var(--ink)}
+.send textarea{width:100%;font:16px/1.5 "Fira Sans",system-ui,sans-serif;color:var(--ink);border:1.5px solid var(--line);padding:10px 12px;resize:vertical}
+.send textarea[readonly]{background:var(--card)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns a,.btns button{font:500 17px/1 "Fira Sans",system-ui,sans-serif;padding:15px 22px;border:2px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btns a.main{background:var(--berry);border-color:var(--berry);color:var(--on)}
+.btns a.main:hover{background:var(--berry-dark);border-color:var(--berry-dark)}
+.btns a:focus-visible,.btns button:focus-visible,.send textarea:focus-visible,.head input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:14px">
+    <h1>Первый экран сайта: 3 варианта</h1>
+    <p class="note">Это картинки, а не готовый сайт — всё можно переделать</p>
+  </header>
+
+  <section class="variant">
+    <label class="head"><input type="radio" name="v" value="1"><span><b class="vt">Вариант 1</b></span></label>
+    <div class="shots">
+      <figure><img src="img/v1-pc.webp" alt="Вариант 1 на компьютере" loading="lazy" width="1280" height="800"><figcaption>На компьютере</figcaption></figure>
+      <figure><img src="img/v1-phone.webp" alt="Вариант 1 на телефоне" loading="lazy" width="390" height="844"><figcaption>На телефоне</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="variant">
+    <label class="head"><input type="radio" name="v" value="2"><span><b class="vt">Вариант 2</b></span></label>
+    <div class="shots">
+      <figure><img src="img/v2-pc.webp" alt="Вариант 2 на компьютере" loading="lazy" width="1280" height="800"><figcaption>На компьютере</figcaption></figure>
+      <figure><img src="img/v2-phone.webp" alt="Вариант 2 на телефоне" loading="lazy" width="390" height="844"><figcaption>На телефоне</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="variant">
+    <label class="head"><input type="radio" name="v" value="3"><span><b class="vt">Вариант 3</b></span></label>
+    <div class="shots">
+      <figure><img src="img/v3-pc.webp" alt="Вариант 3 на компьютере" loading="lazy" width="1280" height="800"><figcaption>На компьютере</figcaption></figure>
+      <figure><img src="img/v3-phone.webp" alt="Вариант 3 на телефоне" loading="lazy" width="390" height="844"><figcaption>На телефоне</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="send" aria-live="polite">
+    <h2>Ваш выбор</h2>
+    <label for="cmt">Что поменять</label>
+    <textarea id="cmt" rows="3"></textarea>
+    <textarea id="msg" rows="3" readonly aria-label="Сообщение для отправки"></textarea>
+    <div class="btns">
+      <a id="bSend" class="main" href="https://max.ru/u/f9LHodD0cOKRGdf1-CvqjDEFxSEYeeHjbygvxcZ6QDYyN6K0OE-y3d35r8k" target="_blank" rel="noopener">MAX</a>
+      <button type="button" id="bCopy">Скопировать</button>
+    </div>
+    <p style="font-size:15px">«MAX» скопирует текст и откроет чат со мной</p>
+    <p id="copied" style="font-size:15px" hidden>Текст скопирован</p>
+  </section>
+</div>
+
+<script>
+var names={1:'заголовок по центру',2:'панель слева',3:'крупное название'};
+var box=function(id){return document.getElementById(id)};
+function update(){
+  var r=document.querySelector('input[name="v"]:checked');
+  var c=box('cmt').value.trim();
+  box('msg').value='Варзуга, первый экран сайта\n'+(r?'Выбираю вариант '+r.value+' — '+names[r.value]:'Вариант пока не выбран')+'\nЧто поменять: '+(c||'—');
+  box('copied').hidden=true;
+}
+async function copyMsg(){
+  var ta=box('msg');
+  try{await navigator.clipboard.writeText(ta.value);box('copied').textContent='Текст скопирован'}
+  catch(e){ta.focus();ta.select();box('copied').textContent='Текст выделен — нажмите Ctrl+C (на телефоне — «Копировать»)'}
+  box('copied').hidden=false;
+}
+document.querySelectorAll('input[name="v"]').forEach(function(r){r.addEventListener('change',update)});
+box('cmt').addEventListener('input',update);
+box('bCopy').addEventListener('click',copyMsg);
+// MAX не принимает готовый текст в ссылке: копируем текст и открываем чат
+box('bSend').addEventListener('click',copyMsg);
+update();
+</script>
+
+</body>
+</html>
