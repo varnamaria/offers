@@ -48,36 +48,20 @@ p{margin:0;max-width:70ch}
 
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:14px">
-    <h1>Первый экран сайта: 3 варианта</h1>
-    <p class="note">Это картинки, а не готовый сайт — всё можно переделать</p>
+    <h1>Первый экран сайта: вариант 2 с правками</h1>
+    <p class="note">Убрали цену и фразу про лодку, добавили фото дома и сёмги поверх реки. Это картинки, а не готовый сайт — всё можно переделать</p>
   </header>
 
   <section class="variant">
-    <label class="head"><input type="radio" name="v" value="1"><span><b class="vt">Вариант 1</b></span></label>
-    <div class="shots">
-      <figure><img src="img/v1-pc.webp" alt="Вариант 1 на компьютере" loading="lazy" width="1280" height="800"><figcaption>На компьютере</figcaption></figure>
-      <figure><img src="img/v1-phone.webp" alt="Вариант 1 на телефоне" loading="lazy" width="390" height="844"><figcaption>На телефоне</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="variant">
-    <label class="head"><input type="radio" name="v" value="2"><span><b class="vt">Вариант 2</b></span></label>
+    <div class="head"><span><b class="vt">Вариант 2</b></span></div>
     <div class="shots">
       <figure><img src="img/v2-pc.webp" alt="Вариант 2 на компьютере" loading="lazy" width="1280" height="800"><figcaption>На компьютере</figcaption></figure>
       <figure><img src="img/v2-phone.webp" alt="Вариант 2 на телефоне" loading="lazy" width="390" height="844"><figcaption>На телефоне</figcaption></figure>
     </div>
   </section>
 
-  <section class="variant">
-    <label class="head"><input type="radio" name="v" value="3"><span><b class="vt">Вариант 3</b></span></label>
-    <div class="shots">
-      <figure><img src="img/v3-pc.webp" alt="Вариант 3 на компьютере" loading="lazy" width="1280" height="800"><figcaption>На компьютере</figcaption></figure>
-      <figure><img src="img/v3-phone.webp" alt="Вариант 3 на телефоне" loading="lazy" width="390" height="844"><figcaption>На телефоне</figcaption></figure>
-    </div>
-  </section>
-
   <section class="send" aria-live="polite">
-    <h2>Ваш выбор</h2>
+    <h2>Ваши правки</h2>
     <label for="cmt">Что поменять</label>
     <textarea id="cmt" rows="3"></textarea>
     <textarea id="msg" rows="3" readonly aria-label="Сообщение для отправки"></textarea>
@@ -91,12 +75,10 @@ p{margin:0;max-width:70ch}
 </div>
 
 <script>
-var names={1:'заголовок по центру',2:'панель слева',3:'крупное название'};
 var box=function(id){return document.getElementById(id)};
 function update(){
-  var r=document.querySelector('input[name="v"]:checked');
   var c=box('cmt').value.trim();
-  box('msg').value='Варзуга, первый экран сайта\n'+(r?'Выбираю вариант '+r.value+' — '+names[r.value]:'Вариант пока не выбран')+'\nЧто поменять: '+(c||'—');
+  box('msg').value='Варзуга, первый экран сайта, вариант 2 с правками\nЧто поменять: '+(c||'всё нравится');
   box('copied').hidden=true;
 }
 async function copyMsg(){
@@ -105,7 +87,6 @@ async function copyMsg(){
   catch(e){ta.focus();ta.select();box('copied').textContent='Текст выделен — нажмите Ctrl+C (на телефоне — «Копировать»)'}
   box('copied').hidden=false;
 }
-document.querySelectorAll('input[name="v"]').forEach(function(r){r.addEventListener('change',update)});
 box('cmt').addEventListener('input',update);
 box('bCopy').addEventListener('click',copyMsg);
 // MAX не принимает готовый текст в ссылке: копируем текст и открываем чат
