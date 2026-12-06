@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Сияние — схема B, v16</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Fira+Sans:wght@400;500&display=swap">
+<style>
+/* Схема D по референсам Марии: размытые фото сияния растворяются в фоне, график и карта светятся, кнопка ягель без свечения */
+:root{
+  color-scheme:dark;
+  --bg:#0E1719; --line:#ffffff1f; --card:#ffffff08;
+  --text:#B3C0C2; --head:#EDEBE2; --muted:#82918F; --ink:#F4F1E8;
+  --aqua:#5FE3C8; --teal:#2FB8B0; --coral:#E07A68; --violet:#2FB8B0;
+  --btn:#8CC9B0; --btn-hover:#75B39A; --btn-fg:#0E1719;
+  --f-head:"Oswald","Arial Narrow",Arial,sans-serif;
+  --f-text:"Fira Sans","Segoe UI",Arial,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
+  --air:clamp(72px,9vw,128px); --air-s:clamp(40px,5vw,64px); --hd-h:118px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--hd-h)}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--f-text);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
+img{display:block;max-width:100%}
+p{margin:0}
+a{color:var(--head)}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f-head);font-weight:500;text-transform:uppercase;color:var(--head);margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1.08}
+h3{font-size:clamp(18px,1.6vw,21px);line-height:1.15}
+.wrap{position:relative;max-width:1200px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.lab{font:500 12px/1.3 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:var(--head)}
+.lorem{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;background:var(--btn);color:var(--btn-fg);border:1px solid var(--btn);font:500 16px/1 var(--f-text);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #EDEBE2;outline-offset:3px}
+.lnk{font:500 14px/1 var(--f-head);text-transform:uppercase;letter-spacing:.1em;color:var(--aqua);border-bottom:1px solid currentColor;padding-bottom:4px;text-decoration:none;justify-self:start;align-self:start}
+.stack{display:grid;gap:18px;align-content:start}
+section{position:relative}
+
+/* размытое фото сияния: растворяется в фоне со всех сторон, текст заходит на него */
+.aur{position:absolute;z-index:0;pointer-events:none;overflow:hidden}
+.aur img{width:100%;height:100%;object-fit:cover;filter:blur(1.5px) saturate(1.15) brightness(.95);transform:scale(1.03)}
+.aur{--m:linear-gradient(90deg,transparent,#000 32%,#000 60%,transparent 94%),linear-gradient(180deg,transparent,#000 28%,#000 68%,transparent 96%);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+.aur.l{left:-2vw;width:min(90vw,1320px)}
+.aur.r{right:-2vw;width:min(90vw,1320px)}
+/* лёгкое затемнение под текстом поверх фото */
+.ph .panel::before{display:none;content:"";position:absolute;inset:-56px -64px;z-index:-1;background:radial-gradient(ellipse at center,#0E1719c7 35%,#0E171900 72%);pointer-events:none}
+
+/* шапка — как на главной, закреплена */
+.hd{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;color:var(--ink);transition:background .25s}
+.hd.solid{background:#0E1719f0}
+.row1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:18px max(40px,var(--gr)) 8px max(40px,var(--gl))}
+.brand{display:flex;align-items:center;gap:16px;justify-self:start}
+.logo{display:flex;flex-direction:column;line-height:1;color:inherit;text-decoration:none}
+.logo b{font:500 24px/1 var(--f-head);letter-spacing:.14em}
+.logo span{font:500 10px/1 var(--f-head);letter-spacing:.42em;margin-top:5px;opacity:.85}
+.temp{font:500 18px/1 var(--f-head);letter-spacing:.04em;padding-left:16px;border-left:1px solid currentColor;white-space:nowrap}
+.book{display:flex;align-items:stretch;border:1px solid rgba(244,241,232,.55);font-size:15px}
+.book .f{display:flex;align-items:center;gap:8px;padding:0 18px;border-right:1px solid rgba(244,241,232,.55);white-space:nowrap}
+.book svg{width:20px;height:20px;opacity:.85}
+.book .ch{width:14px;height:14px}
+.book .btn{margin:3px;padding:13px 22px}
+.tools{display:flex;align-items:center;gap:16px;justify-self:end}
+.msgs{display:flex;gap:12px}
+.msgs a{color:inherit;display:flex}
+.msgs svg{width:24px;height:24px}
+.menu{display:flex;align-items:center;gap:8px;font:500 15px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.menu i{display:block;width:22px;height:1.5px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+.row2{display:flex;justify-content:center;gap:36px;padding:4px 40px 10px;font:500 14px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+.row2 a{color:inherit;text-decoration:none;padding:8px 0}
+.row2 a[aria-current="page"]{border-bottom:1px solid currentColor;padding-bottom:6px}
+
+/* первый экран: плавный переход в фон */
+.hero{min-height:820px;display:flex;align-items:flex-end;overflow:clip}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0B1416a6 0%,#0B141600 22%),linear-gradient(90deg,#0E1719d9 0%,#0E171966 40%,transparent 65%),linear-gradient(0deg,var(--bg) 0%,#0E1719e6 12%,#0E171980 30%,#0E171900 55%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:var(--air)}
+.hero h1{font-size:clamp(44px,6.4vw,96px);line-height:1.12;color:var(--ink);max-width:9.5em}
+.facts{display:flex;flex-wrap:wrap;gap:16px 0;list-style:none;margin:32px 0 36px;padding:0}
+.facts li{padding:0 28px;border-left:1px solid rgba(244,241,232,.45);display:grid;gap:4px}
+.facts li:first-child{padding-left:0;border-left:0}
+.facts b{font:500 18px/1.2 var(--f-head);color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.facts span{font:500 12px/1.3 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:#C9D8DA}
+
+/* вступление — оглавление */
+.intro{padding-block:var(--air-s) var(--air)}
+.intro .wrap{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.toc a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:500 16px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--head)}
+.toc a span{color:var(--aqua)}
+.toc a:hover{color:var(--aqua)}
+
+/* блоки «текст + сияние» */
+.blk{padding-block:var(--air);overflow:clip}
+.blk .aur{top:0;bottom:0}
+.blk.ph{min-height:clamp(560px,54vw,780px);display:flex;align-items:center}
+.blk.ph>.wrap{width:100%}
+.blk.ph::before,.blk.ph::after{content:"";position:absolute;left:0;right:0;height:clamp(120px,14vw,200px);z-index:0;pointer-events:none}
+.blk.ph::before{top:0;background:linear-gradient(180deg,var(--bg),#0E171900)}
+.blk.ph::after{bottom:0;background:linear-gradient(0deg,var(--bg),#0E171900)}
+/* осень: без лишней высоты, ближе к графику */
+/* «Когда ехать»: яркое фото — растворяем линейно по обеим осям, без видимого овала */
+.blk .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px)}
+.blk .wrap>.txt{grid-column:2}
+.blk.flip .wrap>.txt{grid-column:1}
+.txt{display:grid;gap:22px;align-content:start;position:relative;z-index:1;text-shadow:0 1px 12px #0E1719cc}
+.conds{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.conds li{border:1px solid #ffffff40;background:transparent;padding:16px;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.conds .ic{width:76px;height:50px;-webkit-mask-position:left center!important;mask-position:left center!important;background:var(--aqua);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.conds b{font:500 16px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--head)}
+
+/* прогноз: схема полуострова со свечением */
+.prog .wrap{grid-template-columns:6fr 6fr;align-items:center}
+.prog .wrap>.txt{grid-column:1}
+.map{grid-column:2;grid-row:1;position:relative;z-index:1;margin:0}
+/* карта — рисунок Gemini маской: линии цвета подвала, лучи сияния подсвечены бирюзой */
+.map{aspect-ratio:1200/1176}
+.map-art{position:absolute;inset:0;background:radial-gradient(ellipse 42% 38% at 64% 6%,#5FE3C8 0%,#5FE3C800 100%),#B3C0C2;-webkit-mask:url(img/map-pomor.webp) center/contain no-repeat;mask:url(img/map-pomor.webp) center/contain no-repeat;opacity:.9}
+.map-glow{position:absolute;width:clamp(90px,14vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(#5FE3C8a0,#5FE3C826 45%,#5FE3C800 70%)}
+.pin,.sea{position:absolute;white-space:nowrap;font:500 11px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase}
+.pin{transform:translate(14px,-50%);color:var(--head)}
+.pin.v{transform:translate(clamp(22px,3vw,34px),-50%);font-size:14px;color:var(--aqua);text-shadow:0 0 12px #5FE3C899}
+.sea{transform:translate(-50%,-50%);font-size:10px;color:var(--muted)}
+
+/* график — свечение как в референсе */
+.chart-s{padding-block:var(--air-s) var(--air)}
+.chart-s .head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.chart{overflow-x:auto;margin-top:24px;padding:4px 0 8px}
+.gantt{min-width:820px;display:grid;grid-template-columns:120px repeat(24,1fr);grid-template-rows:auto repeat(3,34px);position:relative}
+.mo{grid-row:1;text-align:center;font:500 12px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-left:1px solid #ffffff10}
+.vline{grid-row:2/5;border-left:1px solid #ffffff10}
+.rl{grid-column:1;position:sticky;left:0;z-index:2;align-self:stretch;display:flex;align-items:center;background:var(--bg);font:500 16px/1 var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--head)}
+.rl.a{color:var(--aqua)}
+.trk{grid-column:2/-1;align-self:center;height:20px;background:#ffffff07}
+.bar{align-self:center;height:12px;border-radius:999px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:#0E1719}
+/* цвета из палитры, без радуги: сёмга — коралл, горбуша — сирень, сияние — бирюза и единственное заметное свечение */
+.bar.s{background:#B3C0C2}
+.bar.g{background:#82918F}
+.bar.a{height:18px;background:var(--aqua);box-shadow:0 0 18px #5FE3C899,0 0 4px #5FE3C8}
+.chart-note{margin-top:12px}
+/* телефон: график листается вбок — подпись «листайте», край тает, пока не дошли до конца */
+.swipe{display:none;align-items:center;gap:8px;margin-top:20px;color:var(--aqua)}
+.swipe i{display:inline-block;width:28px;height:1px;background:currentColor;position:relative;animation:swipe 1.6s ease-in-out infinite}
+.swipe i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+@keyframes swipe{50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.swipe i{animation:none}}
+
+/* ромб — общий знак страницы (оглавление, шаги, вопросы) */
+.toc a span{font-size:0;flex:none;align-self:center;width:8px;height:8px;border:1.5px solid var(--aqua);transform:rotate(45deg);transition:background .2s}
+.toc a:hover span{background:var(--aqua)}
+
+/* форма */
+.order .wrap{grid-template-columns:5fr 7fr;align-items:center}
+.panel{grid-column:2;position:relative;z-index:1;border:1px solid #8CC9B066;background:#0E1719b8;padding:clamp(24px,4vw,44px);display:grid;gap:28px}
+.form{display:grid;gap:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fld{display:grid;gap:6px}
+.fld i{display:block;height:44px;border-bottom:1px solid #ffffff55}
+.sel{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border:1px solid #ffffff40;color:var(--head);font-size:15px}
+.sel svg{width:20px;height:20px}
+.sel .ch{width:14px;height:14px;margin-left:auto;opacity:.8}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted)}
+.chk i{flex:none;width:16px;height:16px;border:1px solid #ffffff77;margin-top:2px}
+.form .btn{justify-self:start}
+
+/* О Варзуге */
+.about{padding-block:var(--air)}
+.about .head{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+.about .head p{font-size:clamp(17px,1.4vw,19px);line-height:1.65;color:var(--head)}
+.about .head p.lorem{color:var(--muted)}
+/* ссылки на разделы: иконка слева, без рамок */
+.cardsrow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px;margin-top:48px}
+.cardsrow a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:18px;row-gap:6px;align-items:start;text-decoration:none;color:var(--text)}
+.cardsrow .ico{grid-row:1/3}
+.cardsrow b{font:500 20px/1.2 var(--f-head);text-transform:uppercase;color:var(--head);transition:color .2s}
+.cardsrow b::after{content:" →";color:var(--aqua)}
+.cardsrow a:hover b{color:var(--aqua)}
+.ico{width:84px;height:64px;background:var(--aqua);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+
+/* как добраться — компактно */
+.route{padding-block:var(--air)}
+.route .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,80px);align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.steps li{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.steps h3{display:flex;align-items:center}
+.steps h3 span{position:relative;display:inline-grid;place-items:center;flex:none;width:26px;height:26px;margin-right:14px;color:var(--aqua);font-size:13px}
+.steps h3 span::before{content:"";position:absolute;inset:4px;border:1.5px solid var(--aqua);transform:rotate(45deg)}
+
+/* вопросы */
+.faq{padding-block:var(--air)}
+.faq .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;color:var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;align-self:center;width:9px;height:9px;margin-right:4px;border:1.5px solid var(--aqua);transform:rotate(45deg);transition:background .2s}
+details[open] summary::after{background:var(--aqua)}
+details p{padding:0 0 20px}
+
+/* подвал */
+.ft{border-top:1px solid var(--line);background:var(--bg);color:var(--text);padding-block:56px 0;font-size:14px;--art-a:#5FE3C8;--art-t:#B3C0C2;--art-r:#8CC9B0}
+.ft .lab{color:var(--muted)}
+.ft .bottom{display:grid;grid-template-columns:230px 1fr;align-items:end;gap:32px}
+.ft-art{display:block;width:100%;aspect-ratio:2000/481;background:var(--art-t);-webkit-mask:url(img/footer-art.webp) center bottom/contain no-repeat;mask:url(img/footer-art.webp) center bottom/contain no-repeat;opacity:.75}
+.ft .cols{display:grid;grid-template-columns:1.2fr 1fr 1.1fr 1.2fr;gap:32px}
+.ft .logo{color:var(--head)}
+.ft .logo b{font-size:36px}
+.ft ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ft a{text-decoration:none;color:inherit}
+.ft .msgs{color:var(--head)}
+.ft .self{color:var(--muted);font-size:13px}
+.ft .bottom{margin-top:24px;color:var(--muted)}
+.ft .bottom .mc-credit{padding-bottom:12px}
+
+/* «Сайт сделала Мария» — snippets/footer-credit.html стартера (без скрипта бота) */
+.mc-credit{display:flex;flex-wrap:wrap;align-items:center;font-size:.85em}
+.mc-credit .mc-credit__btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0 8px 0 0;background:none;border:0;color:inherit;font:inherit;opacity:.6;cursor:pointer;transition:opacity .25s}
+.mc-credit .mc-credit__btn:hover,.mc-credit .mc-credit__btn:focus-visible,.mc-credit .mc-credit__btn[aria-expanded="true"]{opacity:1}
+.mc-credit__sr,.mc-credit__btn[aria-expanded="true"] .mc-credit__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mc-credit .mc-cat{width:22px;height:21px;flex:none;fill:currentColor}
+.mc-cat polygon{transition:fill .3s,fill-opacity .3s}
+.mc-cat .eyes{transform-box:fill-box;transform-origin:center}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .mc-cat .f{fill-opacity:1}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .mc-cat polygon:not(.f){fill:#0A2540}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c0{fill:#B4BCFF}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c1{fill:#9C9CFF}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c2{fill:#7F78FF}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c3{fill:#635BFF}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c4{fill:#3D7BFF}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c5{fill:#22C7FF}
+.mc-credit__btn:is(:hover,:focus-visible,[aria-expanded="true"]) .c6{fill:#6FDBFF}
+.mc-credit__btn:is(:hover,:focus-visible) .eyes{animation:mc-blink .5s ease-in-out .25s 1}
+@keyframes mc-blink{50%{transform:scaleY(.08)}}
+.mc-credit__links{display:inline-flex;flex-wrap:wrap;align-items:center}
+.mc-credit__lead{margin-right:4px;opacity:.7}
+.mc-credit .mc-credit__links a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.mc-credit .mc-credit__btn,.mc-cat polygon,.hd{transition:none}.mc-credit .mc-cat .eyes{animation:none}}
+
+@media (max-width:860px){
+  :root{--hd-h:64px}
+  .row1{grid-template-columns:1fr auto;gap:12px;padding:14px 16px}
+  .book,.hd .msgs,.row2{display:none}
+  .menu span{display:none}
+  .hero{min-height:660px}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .blk.ph{min-height:0}
+  .facts li{padding:0 14px}
+  .intro .wrap,.blk .wrap,.prog .wrap,.order .wrap,.chart-s .head,.about .head,.route .wrap,.grid2,.cardsrow,.steps,.faq .wrap,.ft .cols,.conds{grid-template-columns:1fr}
+  .blk .wrap>.txt,.blk.flip .wrap>.txt,.panel,.map{grid-column:auto;grid-row:auto}
+  .ft .bottom{grid-template-columns:1fr;gap:8px}
+  #s-autumn{min-height:0}
+  .aur.l,.aur.r{left:-20vw;right:-20vw;width:auto;opacity:.6}
+  .swipe{display:flex}
+  .chart{-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}
+  .chart.end{-webkit-mask:none;mask:none}
+  .gantt{grid-template-columns:92px repeat(24,1fr)}
+  .rl{font-size:14px}
+}
+
+/* v16 · схема B «Заголовок слева»: раздел = заголовок 4/12 + текст 8/12; фото только в hero и «Осени»; фон — слабое продолжение свечения hero */
+main{position:relative}
+/* свечение на всю страницу: волнами вниз, сильнее у hero, «Осени» и формы, между разделами почти гаснет */
+.glowbg{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(60% 9% at 68% 0%,#5FE3C826,#5FE3C800 72%),
+  radial-gradient(45% 7% at 15% 6%,#2FB8B01c,#2FB8B000 72%),
+  radial-gradient(50% 7% at 85% 22%,#2FB8B014,#2FB8B000 72%),
+  radial-gradient(70% 8% at 45% 37%,#5FE3C81f,#5FE3C800 72%),
+  radial-gradient(45% 7% at 20% 52%,#2FB8B01a,#2FB8B000 72%),
+  radial-gradient(55% 7% at 75% 58%,#5FE3C81a,#5FE3C800 72%),
+  radial-gradient(50% 7% at 30% 78%,#2FB8B012,#2FB8B000 72%),
+  radial-gradient(60% 8% at 70% 96%,#2FB8B014,#2FB8B000 72%)}
+.sec{position:relative;z-index:1;padding-block:var(--air-s)}
+.sec>.wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.sec h2{font-size:clamp(26px,2.6vw,38px);line-height:1.1}
+.sec .body{display:grid;gap:22px;min-width:0}
+.sec .full{grid-column:1/-1}
+.sec>.wrap>*{min-width:0}
+.sec.first{padding-top:var(--air)}
+.sec.last{padding-bottom:var(--air)}
+.chips{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;margin:0;padding:0}
+.chips a{display:inline-flex;align-items:center;gap:10px;padding:6px 0;font:500 14px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.08em;color:var(--head);text-decoration:none}
+.chips a::before{content:"";width:7px;height:7px;border:1.5px solid var(--aqua);transform:rotate(45deg);transition:background .2s}
+.chips.v{flex-direction:column;gap:2px}
+/* стык hero и свечения без шва: свечение нарастает постепенно */
+.glowbg{-webkit-mask:linear-gradient(180deg,transparent,#000 520px);mask:linear-gradient(180deg,transparent,#000 520px)}
+/* второй ряд шапки уходит при прокрутке, закреплена только верхняя строка */
+.row2{max-height:60px;overflow:hidden;transition:max-height .3s,opacity .3s,padding .3s}
+.hd.solid .row2{max-height:0;opacity:0;padding-block:0}
+/* форма: своё мягкое свечение */
+.sec.order::before{content:"";position:absolute;left:30%;right:0;top:-10%;bottom:-10%;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 55% 50%,#5FE3C824,#5FE3C800 70%)}
+.sec.order .panel{border-color:#8CC9B0b3;background:#11222699;box-shadow:0 0 70px #5FE3C81c}
+/* фото сияния прямо под формой: растворяется по краям, панель поверх */
+.sec.order{padding-block:var(--air)}
+.formbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.formbg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:blur(1.5px) saturate(1.1) brightness(.9);--m:linear-gradient(90deg,transparent,#0008 18%,#000 40%,#000 70%,#0008 86%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+.sec.order>.wrap{position:relative;z-index:1}
+.sec.order .stack{text-shadow:0 1px 14px #0E1719}
+/* «Рыбалка / Жильё / Цены» — квадратные плитки */
+.sec .body .cardsrow{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sec .cardsrow b{font-size:16px}
+.sec .cardsrow span:not(.ico){font-size:13px;line-height:1.4}
+.sec .cardsrow .ico{width:104px;height:78px}
+.sec .cardsrow a{aspect-ratio:1;grid-template-columns:1fr;grid-template-rows:none;align-content:center;justify-items:center;text-align:center;row-gap:8px;padding:14px;min-width:0;border:1px solid #ffffff26;background:#ffffff05;transition:border-color .2s}
+.sec .cardsrow a:hover{border-color:var(--btn)}
+.sec .cardsrow .ico{grid-row:auto}
+/* схема маршрута */
+.rmap{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.rmap::before{content:"";position:absolute;left:12.5%;right:12.5%;top:7px;border-top:1.5px dashed #ffffff55}
+.rmap li{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:6px;padding:0 8px}
+.rmap li::before{content:"";width:14px;height:14px;border:1.5px solid var(--aqua);background:var(--bg);margin-bottom:6px}
+.rmap li:last-child::before{background:var(--aqua);box-shadow:0 0 14px #5FE3C8aa}
+.rmap b{font:500 16px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--head)}
+.rmap span{font-size:14px;line-height:1.45;color:var(--muted)}
+@media (max-width:860px){
+  .sec .body .cardsrow{grid-template-columns:1fr}
+  .sec .cardsrow a{aspect-ratio:auto;padding:24px}
+  .rmap{grid-template-columns:1fr;row-gap:18px}
+  .rmap::before{left:7px;right:auto;top:8px;bottom:8px;border-top:0;border-left:1.5px dashed #ffffff55}
+  .rmap li{grid-template-columns:14px 1fr;column-gap:16px;justify-items:start;text-align:left;padding:0}
+  .rmap li::before{grid-row:1/3;margin:3px 0 0}
+}
+.scene{margin-top:0}
+.chips a:hover{color:var(--aqua)}.chips a:hover::before{background:var(--aqua)}
+.sec .map{grid-column:auto;grid-row:auto;width:100%;max-width:560px;margin-top:8px}
+.scene{position:relative;z-index:0;height:clamp(300px,36vw,540px);margin-top:calc(-1*var(--air-s)/2);pointer-events:none}
+.scene img{width:100%;height:100%;object-fit:cover;filter:blur(1px) saturate(1.1);--m:linear-gradient(90deg,transparent,#0008 18%,#000 38%,#000 62%,#0008 82%,transparent),linear-gradient(180deg,transparent,#0008 20%,#000 42%,#000 58%,#0008 80%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+.sec .chart{margin-top:0}
+.sec .panel{grid-column:2}
+.sec .steps{grid-template-columns:repeat(3,1fr)}
+.sec .cardsrow{grid-template-columns:1fr;gap:22px;margin-top:6px}
+.mapw{aspect-ratio:16/8;border:1px dashed #ffffff33;background:#ffffff05;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:14px}
+.sec details:first-child{border-top:1px solid var(--line)}
+@media (max-width:860px){
+  .sec>.wrap{grid-template-columns:1fr;gap:18px}
+  .sec .panel{grid-column:auto}
+  .sec .steps{grid-template-columns:1fr}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-cal" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v5M16 3v5"/><path d="M12 13l1.5 1.5L12 16l-1.5-1.5z"/></g>
+<g id="i-guests" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4.5 12.2-4.5 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2 .6 3.2 2.3 3.5 5.5"/></g>
+<g id="i-ch" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></g>
+<g id="i-wa" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9.3 7.8l1.3 2.6-.9 1.1a6 6 0 0 0 2.9 2.9l1.1-.9 2.6 1.3-.5 1.7c-3.9.4-8.3-4-7.9-7.9z"/></g>
+<g id="i-tg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21.5 3.5L2.5 11l6.5 2.3L11.3 20l3.3-4.3 4.9 3.6z"/><path d="M9 13.3L21.5 3.5"/></g>
+<path id="i-max" fill="currentColor" fill-rule="evenodd" d="M4.04 14.58L3.2 20.8l6.22-.84A9 9 0 1 0 4.04 14.58zM17.3 11.5a4.8 4.8 0 1 0-9.6 0 4.8 4.8 0 1 0 9.6 0z"/>
+<g id="i-night" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16 3l.8 1.7L18.5 5.5l-1.7.8L16 8l-.8-1.7L13.5 5.5l1.7-.8z"/></g>
+<g id="i-sky" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g>
+<g id="i-storm" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h3l2-5 3 10 3-12 3 9 2-2h4"/></g>
+<symbol id="pt" viewBox="0 0 10 14"><path d="M5 .2V14M5 2.6 2.6 5.2M5 2.6 7.4 5.2M5 5.4 1.8 8.6M5 5.4 8.2 8.6M5 8.4 1.2 12M5 8.4 8.8 12"/></symbol><filter id="vg" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs></svg>
+
+<header class="hd" id="hd">
+  <div class="row1">
+    <div class="brand"><a class="logo" href="#"><b>VARZUGA</b><span>SALMON LODGE</span></a><span class="temp">−5&nbsp;°C</span></div>
+    <div class="book">
+      <span class="f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>Даты заезда<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ch"/></svg></span>
+      <span class="f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-guests"/></svg>2 гостя<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ch"/></svg></span>
+      <a class="btn" href="#zayavka">Оставить заявку</a>
+    </div>
+    <div class="tools">
+      <span class="msgs">
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+        <a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><use href="#i-tg"/></svg></a>
+        <a href="#" aria-label="MAX"><svg viewBox="0 0 24 24"><use href="#i-max"/></svg></a>
+      </span>
+      <button type="button" class="menu"><i></i><span>Меню</span></button>
+    </div>
+  </div>
+  <nav class="row2" aria-label="Разделы"><a href="#">Рыбалка</a><a href="#">Жильё и питание</a><a href="#">Цены и бронирование</a><a href="#">Фото Варзуги</a><a href="#" aria-current="page">Северное сияние</a></nav>
+</header>
+
+<section class="hero" id="hero">
+  <img src="img/hero-wide-2400.webp" alt="Северное сияние над лесом у Варзуги">
+  <div class="wrap">
+    <h1>Северное сияние над Варзугой</h1>
+    <ul class="facts">
+      <li><b>конец августа — март</b><span>сезон сияния</span></li>
+      <li><b>22:00–03:00</b><span>время наблюдения</span></li>
+      <li><b>село Варзуга</b><span>22 км от устья реки</span></li>
+    </ul>
+    <a class="btn" href="#zayavka">Оставить заявку <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<main>
+<div class="glowbg" aria-hidden="true"></div>
+
+<section class="sec first"><div class="wrap">
+  <ul class="chips v"><li><a href="#s-when">Когда ехать</a></li><li><a href="#s-prog">Прогноз</a></li><li><a href="#s-autumn">Осень</a></li><li><a href="#zayavka">Заявка</a></li><li><a href="#s-about">О Варзуге</a></li><li><a href="#s-route">Как добраться</a></li><li><a href="#s-faq">Вопросы</a></li></ul>
+  <div class="body">
+    <p class="lead">С осени до весны на Кольском полуострове часто можно увидеть северное сияние. Наш дом расположен в 22 км от устья реки, вдали от городской засветки, поэтому ничто не мешает наблюдать за небом. Чтобы увидеть сполохи, нужна безоблачная погода и магнитная буря — о том, как подготовиться, расскажем дальше</p>
+  </div>
+</div></section>
+
+<section class="sec" id="s-when"><div class="wrap">
+  <h2>Когда ехать за северным сиянием</h2>
+  <div class="body">
+    <p>Северное сияние в Мурманской области видно с конца августа до марта. Летом ночи здесь белые, и даже сильное сияние на светлом небе не разглядеть. В осенний рыболовный сезон, с 1 сентября по 31 октября, шансы растут постепенно.</p>
+    <ul class="conds">
+        <li><span class="ic" style="--i:url(img/ic-night2.webp)" aria-hidden="true"></span><b>Темнота</b>ночь с 22 до 3 часов вдали от огней</li>
+        <li><span class="ic" style="--i:url(img/ic-night.webp)" aria-hidden="true"></span><b>Ясное небо</b>без плотных облаков сияние видно полностью</li>
+        <li><span class="ic" style="--i:url(img/ic-storm2.webp)" aria-hidden="true"></span><b>Магнитная буря</b>заранее точно не предсказать</li>
+      </ul>
+    <p>Закладывайте на поездку несколько ночей, а не одну. Вечером загляните в прогноз ПГИ и в прогноз погоды; если небо обещают ясным, после десяти одевайтесь теплее и выходите к воде.</p>
+  </div>
+</div></section>
+
+<section class="sec" id="s-prog"><div class="wrap">
+  <h2>Как узнать прогноз северного сияния</h2>
+  <div class="body">
+    <p>Бесплатный прогноз публикует Полярный геофизический институт в Апатитах. На странице прогноза есть карта овала полярных сияний на ближайшую ночь и индекс Kp (уровень геомагнитной активности) на три дня. Чем выше Kp и ближе овал к Кольскому полуострову, тем больше шанс. Облачность сверяйте с прогнозом погоды.</p>
+    <a class="lnk" href="https://pgi.ru/auroral-oval.php" target="_blank" rel="noopener">Открыть прогноз ПГИ →</a>
+  </div>
+</div></section>
+
+<section class="sec" id="s-autumn"><div class="wrap">
+  <h2>Осень на Варзуге: рыбалка и сияние</h2>
+  <div class="body">
+    <p>Совместить рыбалку и северное сияние получается только осенью. Весенний сезон на сёмгу длится до 1 июля, когда ночи уже светлые. Осенний сезон целиком приходится на тёмное время: днём вы ловите сёмгу, а вечером, если погода хорошая, выходите к реке ждать сияние.</p>
+    <p id="s-chart">Для тех, кто хочет застать северное сияние в рыболовный сезон, мы подготовили график: в нём видно, когда идёт рыба и когда над Варзугой можно ждать сияние.</p>
+  </div>
+  <div class="full">
+  <p class="lab swipe" aria-hidden="true">Листайте график <i></i></p>
+  <div class="chart" tabindex="0" role="region" aria-label="График по месяцам: сёмга, горбуша и северное сияние">
+    <div class="gantt">
+      <span class="mo" style="grid-column:2/4">май</span><span class="mo" style="grid-column:4/6">июн</span><span class="mo" style="grid-column:6/8">июл</span><span class="mo" style="grid-column:8/10">авг</span><span class="mo" style="grid-column:10/12">сен</span><span class="mo" style="grid-column:12/14">окт</span><span class="mo" style="grid-column:14/16">ноя</span><span class="mo" style="grid-column:16/18">дек</span><span class="mo" style="grid-column:18/20">янв</span><span class="mo" style="grid-column:20/22">фев</span><span class="mo" style="grid-column:22/24">мар</span><span class="mo" style="grid-column:24/26">апр</span>
+      <span class="rl" style="grid-row:2">Сёмга</span><span class="trk" style="grid-row:2"></span>
+      <span class="bar s" style="grid-row:2;grid-column:3/6" title="15 мая — 1 июля"></span>
+      <span class="bar s" style="grid-row:2;grid-column:10/14" title="1 сентября — 31 октября"></span>
+      <span class="rl" style="grid-row:3">Горбуша</span><span class="trk" style="grid-row:3"></span>
+      <span class="bar g" style="grid-row:3;grid-column:5/10" title="15 июня — 31 августа"></span>
+      <span class="rl a" style="grid-row:4">Сияние</span><span class="trk" style="grid-row:4"></span>
+      <span class="bar a" style="grid-row:4;grid-column:9/24"></span>
+    </div>
+  </div>
+  <p class="lab chart-note">Сёмга: 15 мая — 1 июля и 1 сентября — 31 октября · Горбуша: 15 июня — 31 августа · Сияние: конец августа — март</p>
+  </div>
+</div></section>
+
+<section class="sec order" id="zayavka"><div class="formbg" aria-hidden="true"><img src="img/aurora-2.webp" alt=""></div><div class="wrap">
+  <div class="stack"><h2>Поездка за сиянием</h2><p>Оставьте заявку, и мы поможем спланировать даты: подскажем, когда выше шанс увидеть сияние и сколько ночей запланировать</p></div>
+  <div class="panel">
+      <div class="form">
+        <div class="grid2">
+          <span class="sel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>Даты поездки<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ch"/></svg></span>
+          <span class="sel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-guests"/></svg>2 гостя<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ch"/></svg></span>
+        </div>
+        <div class="grid2"><span class="fld"><span class="lab">Имя</span><i></i></span><span class="fld"><span class="lab">Телефон</span><i></i></span></div>
+        <span class="chk"><i></i>Я согласен на обработку персональных данных в соответствии с Политикой обработки персональных данных</span>
+        <a class="btn" href="#">Оставить заявку →</a>
+      </div>
+    </div>
+</div></section>
+<section class="sec" id="s-about"><div class="wrap">
+  <h2>О Варзуге</h2>
+  <div class="body">
+    <p>Варзуга — древнее поморское село на Терском берегу, впервые упомянутое в летописях ещё в 1466 году. Река делит его на две части примерно в 22 км от устья. На Успенской стороне возвышается уникальная шатровая церковь 1674 года, построенная без единого гвоздя. Наш дом ждёт гостей на Никольской стороне — прямо у реки.</p>
+    <div class="cardsrow">
+    <a href="#"><span class="ico" style="--i:url(icons/semga.svg)" aria-hidden="true"></span><b>Рыбалка</b><span>Осенний лов сёмги с 1 сентября по 31 октября</span></a>
+    <a href="#"><span class="ico" style="--i:url(icons/dom.svg)" aria-hidden="true"></span><b>Жильё и питание</b><span>От 5 000 ₽ с человека в сутки</span></a>
+    <a href="#"><span class="ico" style="--i:url(icons/telefon.svg)" aria-hidden="true"></span><b>Цены и бронирование</b><span>Полные условия и форма заявки</span></a>
+  </div>
+  </div>
+</div></section>
+
+<section class="sec" id="s-route"><div class="wrap">
+  <h2>Как добраться до нас</h2>
+  <div class="body">
+    <p>Добраться до Варзуги из Мурманска можно на автомобиле или заказав трансфер. Дорога на Терский берег занимает около 6,5 часов, финальный отрезок — грунтовый. В самом селе на нужный берег вас доставит бесплатная лодочная переправа.</p>
+    <ol class="rmap" aria-label="Схема маршрута">
+      <li><b>Мурманск</b><span>на своей машине или нашим трансфером на микроавтобусе</span></li>
+      <li><b>Умба</b><span>дальше около 140 км грунтовки — проходите засветло</span></li>
+      <li><b>Причал</b><span>Успенская сторона Варзуги, здесь вас встречают</span></li>
+      <li><b>Наш дом</b><span>Никольская сторона, бесплатно перевозим на лодке</span></li>
+    </ol>
+    <p class="lab">Мурманск — Варзуга ≈ 490 км, около 6,5 часа в пути</p>
+    <a class="lnk" href="https://yandex.ru/maps/?text=%D0%92%D0%B0%D1%80%D0%B7%D1%83%D0%B3%D0%B0" target="_blank" rel="noopener">Открыть карту →</a>
+  </div>
+</div></section>
+
+<section class="sec last" id="s-faq"><div class="wrap">
+  <h2>Частые вопросы</h2>
+  <div class="body" style="gap:0">
+    <details open><summary>Где смотреть северное сияние в Мурманской области?</summary><p>После 22:00 в ясную ночь — там, где нет городской засветки и фонарей, например на Терском берегу. В селе Варзуга для этого достаточно отойти от домов к реке</p></details>
+    <details><summary>Когда бывает северное сияние?</summary><p>С конца августа до марта, чаще всего с 22:00 до 03:00</p></details>
+    <details><summary>Как узнать прогноз сияния?</summary><p>Индекс Kp и карту овала бесплатно публикует Полярный геофизический институт в Апатитах: <a href="https://pgi.ru/auroral-oval.php" target="_blank" rel="noopener">прогноз ПГИ — карта овала и индекс Kp</a></p></details>
+    <details><summary>Нужна ли ясная ночь?</summary><p>Да. Облачность полностью закрывает небо, и сияние не видно даже при сильной геомагнитной активности (высоком Kp). Поэтому выбирайте ночи по прогнозу облачности и не полагайтесь только на Kp: он говорит о силе возмущения, но не о том, есть ли просвет над горизонтом.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="cols">
+    <a class="logo" href="#"><b>VARZUGA</b><span>SALMON LODGE</span></a>
+    <div><span class="lab">Посетителям</span><ul><li><a href="#">Рыбалка</a></li><li><a href="#">Жильё и питание</a></li><li><a href="#">Цены и бронирование</a></li><li><a href="#">Фото Варзуги</a></li><li><a href="#">Северное сияние</a></li></ul></div>
+    <div><span class="lab">Документы</span><ul><li><a href="#">Политика обработки персональных данных</a></li><li><a href="#">Согласие на обработку данных</a></li></ul></div>
+    <div><span class="lab">Контактная информация</span><ul><li>Телефон клиента</li><li>Почта клиента</li><li><span class="msgs"><a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a><a href="#" aria-label="Telegram"><svg viewBox="0 0 24 24"><use href="#i-tg"/></svg></a><a href="#" aria-label="MAX"><svg viewBox="0 0 24 24"><use href="#i-max"/></svg></a></span></li><li class="self">Самозанятая Фатеева Татьяна Викторовна, ИНН&nbsp;352826119275</li></ul></div>
+  </div>
+  <div class="bottom">
+    <div class="mc-credit">
+      <button type="button" class="mc-credit__btn" aria-expanded="false" aria-controls="mc-credit-links">
+        <svg class="mc-cat" viewBox="4 1 56 60" width="22" height="21" aria-hidden="true" focusable="false">
+          <polygon class="f c1" fill-opacity="0.70" points="7,3 22,14 18,24"/><polygon class="f c0" fill-opacity="0.42" points="7,3 18,24 6,28"/><polygon class="f c1" fill-opacity="0.30" points="22,14 32,12 32,24"/><polygon class="f c2" fill-opacity="0.50" points="22,14 32,24 18,24"/><polygon class="f c2" fill-opacity="0.36" points="18,24 32,24 32,39"/><polygon class="f c1" fill-opacity="0.24" points="6,28 18,24 32,39"/><polygon class="f c3" fill-opacity="0.44" points="6,28 32,39 21,46"/><polygon class="f c2" fill-opacity="0.56" points="6,28 21,46 9,45"/><polygon class="f c3" fill-opacity="0.38" points="9,45 21,46 21,55"/><polygon class="f c4" fill-opacity="0.20" points="21,46 32,50 21,55"/><polygon class="f c3" fill-opacity="0.14" points="32,39 32,50 21,46"/><polygon class="f c4" fill-opacity="0.32" points="21,55 32,50 32,59"/>
+          <polygon class="f c3" fill-opacity="0.91" points="57,3 42,14 46,24"/><polygon class="f c2" fill-opacity="0.55" points="57,3 46,24 58,28"/><polygon class="f c3" fill-opacity="0.39" points="42,14 32,12 32,24"/><polygon class="f c4" fill-opacity="0.65" points="42,14 32,24 46,24"/><polygon class="f c4" fill-opacity="0.47" points="46,24 32,24 32,39"/><polygon class="f c3" fill-opacity="0.31" points="58,28 46,24 32,39"/><polygon class="f c5" fill-opacity="0.57" points="58,28 32,39 43,46"/><polygon class="f c4" fill-opacity="0.73" points="58,28 43,46 55,45"/><polygon class="f c5" fill-opacity="0.49" points="55,45 43,46 43,55"/><polygon class="f c6" fill-opacity="0.26" points="43,46 32,50 43,55"/><polygon class="f c5" fill-opacity="0.18" points="32,39 32,50 43,46"/><polygon class="f c6" fill-opacity="0.42" points="43,55 32,50 32,59"/>
+          <g class="eyes"><polygon points="14,32.5 20,28.5 25.5,33.5 19.5,37"/><polygon points="50,32.5 44,28.5 38.5,33.5 44.5,37"/></g>
+          <polygon points="28,42 36,42 32,46.5"/>
+        </svg>
+        <span class="mc-credit__label">Сайт сделала Мария<span class="mc-credit__sr">, контакты</span></span>
+      </button>
+      <span class="mc-credit__links" id="mc-credit-links" hidden><span class="mc-credit__lead">Написать:</span><a href="#">Telegram</a><span aria-hidden="true">·</span><a href="#">MAX</a></span>
+    </div>
+    <span class="ft-art" aria-hidden="true"></span>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var hd=document.getElementById('hd'), hero=document.getElementById('hero');
+  function onScroll(){hd.classList.toggle('solid', window.scrollY > hero.offsetHeight - hd.offsetHeight)}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var cb=document.querySelector('.mc-credit__btn'), cl=document.getElementById('mc-credit-links');
+  cb.addEventListener('click',function(){var o=cb.getAttribute('aria-expanded')==='true';cb.setAttribute('aria-expanded',o?'false':'true');cl.hidden=o});
+  var ch=document.querySelector('.chart');
+  function onChart(){ch.classList.toggle('end', ch.scrollLeft + ch.clientWidth >= ch.scrollWidth - 4)}
+  ch.addEventListener('scroll',onChart,{passive:true}); window.addEventListener('resize',onChart); onChart();
+})();
+</script>
+
+</body>
+</html>
