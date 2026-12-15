@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<title>Varzuga Salmon Lodge — служебные страницы</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:#DCE5E6;color:#21383C;font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:6px 16px;background:#fff;border-bottom:1px solid #B7C9C3}
+.set{display:flex;flex-wrap:wrap}
+button{min-height:44px;padding:0 14px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;border-bottom:3px solid transparent}
+button[aria-pressed=true]{border-color:#21383C;font-weight:600}
+button:focus-visible{outline:2px solid #2B8496;outline-offset:-2px}
+.key{margin-left:auto;font-size:14px}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:#FFE08A}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style>
+<div class="bar">
+  <div class="set" id="tabs" role="group" aria-label="Страница">
+    <button type="button" data-p="404" aria-pressed="true">Страница 404</button><button type="button" data-p="privacy" aria-pressed="false">Политика</button><button type="button" data-p="soglasie" aria-pressed="false">Согласие</button>
+  </div>
+  <span class="key"><i></i>впишем ваши данные</span>
+</div>
+<iframe id="view" src="404.html" title="Страница сайта"></iframe>
+<script>
+{
+  const view = document.getElementById('view'), tabs = [...document.querySelectorAll('#tabs button')];
+  const open = p => { tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); view.contentWindow.location.replace(p + '.html'); };
+  tabs.forEach(b => b.addEventListener('click', () => open(b.dataset.p)));
+}
+</script>
+
+</body>
+</html>
