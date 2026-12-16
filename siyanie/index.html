@@ -23,11 +23,11 @@
   --f-head:"Oswald","Arial Narrow",Arial,sans-serif;
   --f-text:"Fira Sans","Segoe UI",Arial,sans-serif;
   --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
-  --air:clamp(72px,9vw,128px); --air-s:clamp(40px,5vw,64px); --hd-h:118px;
+  --air:clamp(72px,min(9vw,13vh),128px); --air-s:clamp(40px,min(5vw,7vh),64px); --hd-h:118px; --hd-s:77px;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:var(--hd-h)}
-body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--f-text);overflow-x:clip}
+html{scroll-padding-top:var(--hd-s)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--f-text);overflow-x:clip}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
 img{display:block;max-width:100%}
 p{margin:0}
@@ -81,11 +81,11 @@ section{position:relative}
 .row2 a[aria-current="page"]{border-bottom:1px solid currentColor;padding-bottom:6px}
 
 /* первый экран: плавный переход в фон */
-.hero{min-height:820px;display:flex;align-items:flex-end;overflow:clip}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.hero{height:100vh;min-height:560px;display:flex;align-items:flex-end;overflow:clip}
+.hero>img{position:absolute;inset:0;width:100%;height:calc(100% - 2px);object-fit:cover;object-position:60% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0B1416a6 0%,#0B141600 22%),linear-gradient(90deg,#0E1719d9 0%,#0E171966 40%,transparent 65%),linear-gradient(0deg,var(--bg) 0%,#0E1719e6 12%,#0E171980 30%,#0E171900 55%)}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:var(--air)}
-.hero h1{font-size:clamp(44px,6.4vw,96px);line-height:1.12;color:var(--ink);max-width:9.5em}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,10vh,128px)}
+.hero h1{font-size:clamp(44px,min(6.4vw,12.5vh),96px);line-height:1.12;color:var(--ink);max-width:9.5em}
 .facts{display:flex;flex-wrap:wrap;gap:16px 0;list-style:none;margin:32px 0 36px;padding:0}
 .facts li{padding:0 28px;border-left:1px solid rgba(244,241,232,.45);display:grid;gap:4px}
 .facts li:first-child{padding-left:0;border-left:0}
@@ -115,7 +115,7 @@ section{position:relative}
 .blk.flip .wrap>.txt{grid-column:1}
 .txt{display:grid;gap:22px;align-content:start;position:relative;z-index:1;text-shadow:0 1px 12px #0E1719cc}
 .conds{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.conds li{border:1px solid #ffffff40;background:transparent;padding:16px;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.conds li{border:1px solid #ffffff40;background:transparent;padding:16px;display:grid;align-content:start;gap:8px;font-size:14px;line-height:1.4}
 .conds .ic{width:76px;height:50px;-webkit-mask-position:left center!important;mask-position:left center!important;background:var(--aqua);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .conds b{font:500 16px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--head)}
 
@@ -138,6 +138,9 @@ section{position:relative}
 .chart{overflow-x:auto;margin-top:24px;padding:4px 0 8px}
 .gantt{min-width:820px;display:grid;grid-template-columns:120px repeat(24,1fr);grid-template-rows:auto repeat(3,34px);position:relative}
 .mo{grid-row:1;text-align:center;font:500 12px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-left:1px solid #ffffff10}
+/* сентябрь и октябрь: сёмга и сияние вместе */
+.hit{grid-column:10/14;grid-row:1/5;margin:-4px 0 -6px;background:linear-gradient(180deg,#5FE3C818,#5FE3C824)}
+.mo.on{color:var(--head)}
 .vline{grid-row:2/5;border-left:1px solid #ffffff10}
 .rl{grid-column:1;position:sticky;left:0;z-index:2;align-self:stretch;display:flex;align-items:center;background:var(--bg);font:500 16px/1 var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--head)}
 .rl.a{color:var(--aqua)}
@@ -246,14 +249,15 @@ details p{padding:0 0 20px}
 @media (prefers-reduced-motion:reduce){.mc-credit .mc-credit__btn,.mc-cat polygon,.hd{transition:none}.mc-credit .mc-cat .eyes{animation:none}}
 
 @media (max-width:860px){
-  :root{--hd-h:64px}
+  :root{--hd-h:64px;--hd-s:67px}
   .row1{grid-template-columns:1fr auto;gap:12px;padding:14px 16px}
   .book,.hd .msgs,.row2{display:none}
   .menu span{display:none}
-  .hero{min-height:660px}
+  .hero{height:100svh}
   .hero h1{font-size:clamp(34px,10vw,44px)}
   .blk.ph{min-height:0}
-  .facts li{padding:0 14px}
+  .facts{gap:14px 28px}
+  .facts li{padding:0;border-left:0}
   .intro .wrap,.blk .wrap,.prog .wrap,.order .wrap,.chart-s .head,.about .head,.route .wrap,.grid2,.cardsrow,.steps,.faq .wrap,.ft .cols,.conds{grid-template-columns:1fr}
   .blk .wrap>.txt,.blk.flip .wrap>.txt,.panel,.map{grid-column:auto;grid-row:auto}
   .ft .bottom{grid-template-columns:1fr;gap:8px}
@@ -299,7 +303,7 @@ main{position:relative}
 .sec.order::before{content:"";position:absolute;left:30%;right:0;top:-10%;bottom:-10%;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 55% 50%,#5FE3C824,#5FE3C800 70%)}
 .sec.order .panel{border-color:#8CC9B0b3;background:#11222699;box-shadow:0 0 70px #5FE3C81c}
 /* фото сияния прямо под формой: растворяется по краям, панель поверх */
-.sec.order{padding-block:var(--air)}
+.sec.order{padding-block:var(--air);scroll-margin-top:calc(var(--air-s) - var(--air))}
 .formbg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .formbg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:blur(1.5px) saturate(1.1) brightness(.9);--m:linear-gradient(90deg,transparent,#0008 18%,#000 40%,#000 70%,#0008 86%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
 .sec.order>.wrap{position:relative;z-index:1}
@@ -324,7 +328,8 @@ main{position:relative}
   .sec .body .cardsrow{grid-template-columns:1fr}
   .sec .cardsrow a{aspect-ratio:auto;padding:24px}
   .rmap{grid-template-columns:1fr;row-gap:18px}
-  .rmap::before{left:7px;right:auto;top:8px;bottom:8px;border-top:0;border-left:1.5px dashed #ffffff55}
+  .rmap::before{display:none}
+  .rmap li:not(:last-child)::after{content:"";position:absolute;left:7px;top:17px;bottom:-21px;border-left:1.5px dashed #ffffff55}
   .rmap li{grid-template-columns:14px 1fr;column-gap:16px;justify-items:start;text-align:left;padding:0}
   .rmap li::before{grid-row:1/3;margin:3px 0 0}
 }
@@ -343,6 +348,17 @@ main{position:relative}
   .sec>.wrap{grid-template-columns:1fr;gap:18px}
   .sec .panel{grid-column:auto}
   .sec .steps{grid-template-columns:1fr}
+  /* сначала абзац, потом оглавление */
+  .sec.first .chips{order:1}
+  /* месяцы не просвечивают над закреплёнными подписями графика */
+  .gantt::before{content:"";grid-column:1;grid-row:1;position:sticky;left:0;z-index:2;background:var(--bg)}
+  /* яркий луч правее заголовка */
+  .hero>img{object-position:58% 30%}
+  /* карточки и плитки: иконка слева от текста */
+  .conds li{grid-template-columns:76px 1fr;grid-template-rows:auto 1fr;column-gap:16px;row-gap:4px;align-content:center}
+  .conds .ic{grid-row:1/3;align-self:center}
+  .sec .cardsrow a{grid-template-columns:76px 1fr;grid-template-rows:auto 1fr;column-gap:16px;row-gap:4px;justify-items:start;text-align:left;padding:16px}
+  .sec .cardsrow .ico{grid-row:1/3;align-self:center;width:76px;height:60px}
 }
 </style>
 
@@ -432,7 +448,8 @@ main{position:relative}
   <p class="lab swipe" aria-hidden="true">Листайте график <i></i></p>
   <div class="chart" tabindex="0" role="region" aria-label="График по месяцам: сёмга, горбуша и северное сияние">
     <div class="gantt">
-      <span class="mo" style="grid-column:2/4">май</span><span class="mo" style="grid-column:4/6">июн</span><span class="mo" style="grid-column:6/8">июл</span><span class="mo" style="grid-column:8/10">авг</span><span class="mo" style="grid-column:10/12">сен</span><span class="mo" style="grid-column:12/14">окт</span><span class="mo" style="grid-column:14/16">ноя</span><span class="mo" style="grid-column:16/18">дек</span><span class="mo" style="grid-column:18/20">янв</span><span class="mo" style="grid-column:20/22">фев</span><span class="mo" style="grid-column:22/24">мар</span><span class="mo" style="grid-column:24/26">апр</span>
+      <span class="hit" aria-hidden="true"></span>
+      <span class="mo" style="grid-column:2/4">май</span><span class="mo" style="grid-column:4/6">июн</span><span class="mo" style="grid-column:6/8">июл</span><span class="mo aug" style="grid-column:8/10">авг</span><span class="mo on" style="grid-column:10/12">сен</span><span class="mo on" style="grid-column:12/14">окт</span><span class="mo" style="grid-column:14/16">ноя</span><span class="mo" style="grid-column:16/18">дек</span><span class="mo" style="grid-column:18/20">янв</span><span class="mo" style="grid-column:20/22">фев</span><span class="mo" style="grid-column:22/24">мар</span><span class="mo" style="grid-column:24/26">апр</span>
       <span class="rl" style="grid-row:2">Сёмга</span><span class="trk" style="grid-row:2"></span>
       <span class="bar s" style="grid-row:2;grid-column:3/6" title="15 мая — 1 июля"></span>
       <span class="bar s" style="grid-row:2;grid-column:10/14" title="1 сентября — 31 октября"></span>
@@ -531,7 +548,9 @@ main{position:relative}
   cb.addEventListener('click',function(){var o=cb.getAttribute('aria-expanded')==='true';cb.setAttribute('aria-expanded',o?'false':'true');cl.hidden=o});
   var ch=document.querySelector('.chart');
   function onChart(){ch.classList.toggle('end', ch.scrollLeft + ch.clientWidth >= ch.scrollWidth - 4)}
-  ch.addEventListener('scroll',onChart,{passive:true}); window.addEventListener('resize',onChart); onChart();
+  ch.addEventListener('scroll',onChart,{passive:true}); window.addEventListener('resize',onChart);
+  /* телефон: график открывается на августе — видно, где сёмга и сияние совпадают */
+  ch.scrollLeft = ch.querySelector('.mo.aug').offsetLeft - ch.querySelector('.rl').offsetWidth; onChart();
 })();
 </script>
 
