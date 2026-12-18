@@ -86,7 +86,7 @@
 
     var inHead = !!fld.closest('#ask');
     function fixed() { return inHead && desk.matches; }                     // календарь всегда открыт
-    function count() { return fixed() && wide.matches ? 2 : 1; }            // сколько месяцев видно
+    function count() { return 1; }                                          // один месяц: форма в шапке компактнее (Мария 18.12)
     function month(d, add) { return new Date(d.getFullYear(), d.getMonth() + (add || 0), 1); }
     function day(d) { return cal.querySelector('[data-t="' + d.getTime() + '"]'); }
     function arrow(step, off) { return '<button type="button" data-go="' + step + '" aria-label="' + (step < 0 ? 'Предыдущий' : 'Следующий') + ' месяц"' + (off ? ' disabled' : '') + '>' + ARROW + '</button>'; }

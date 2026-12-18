@@ -117,6 +117,10 @@ b,strong{font-weight:500}                            /* жирного 700 ср�
 .on-photo .stack{display:grid;gap:18px;color:var(--text);text-shadow:0 1px 14px #0E1719}
 .on-photo .panel{padding:clamp(20px,2.2vw,28px);border:1px solid #8CC9B0b3;background:#11222699;box-shadow:0 0 70px #5FE3C81c}
 .on-photo .ways{margin-top:20px}
+/* согласие длинное (Мария 18.12): кнопка под ним во всю ширину панели, как в форме шапки */
+.on-photo .send{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:16px}
+.on-photo .send .btn{grid-column:1;grid-row:auto;width:100%;min-height:52px}
+.on-photo .hint{text-align:left}
 @media (min-width:521px){                            /* в панели поля по два в ряд */
   .on-photo .strip{grid-template-columns:1fr 1fr}
   .on-photo .fld:nth-child(3){border-left:0}
