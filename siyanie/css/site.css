@@ -176,8 +176,8 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .send .btn:focus-visible{outline-color:var(--sky)}
 .send :is(.hint,.err){grid-column:1/-1}
 .hint{font-size:15px;line-height:1.45;text-align:right}
-.chk{display:flex;gap:12px;align-items:flex-start;padding-block:6px;font-size:15px;line-height:1.45;cursor:pointer}
-.chk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--sky)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding-block:4px;font-size:13px;line-height:1.4;cursor:pointer}
+.chk input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--sky)}
 .chk a{color:var(--o-head)}
 .err{margin:0;color:var(--o-err);font:400 14px/1.4 var(--f-text)}
 .status:empty,.fail{display:none}
