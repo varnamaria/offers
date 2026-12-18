@@ -294,6 +294,34 @@
   paint();
 })();
 
+/* «Позвать друзей»: на телефоне — окно «Поделиться», на компьютере ссылка копируется, надпись на 2,5 с меняется */
+(function () {
+  var touch = window.matchMedia('(pointer:coarse)');
+  function url() { var c = document.querySelector('link[rel="canonical"]'); return c && !/\[/.test(c.href) ? c.href : location.href.split('#')[0]; }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t); t.select();
+    var ok = document.execCommand('copy');
+    t.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    var label = b.querySelector('span'), base = label.textContent, timer;
+    label.setAttribute('aria-live', 'polite');
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      if (navigator.share && touch.matches) { navigator.share({ title: document.title, url: url() }).catch(function () {}); return; }
+      copy(url()).then(function () {
+        label.textContent = 'Ссылка скопирована';
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.textContent = base; }, 2500);
+      }, function () { window.prompt('Скопируйте ссылку', url()); });
+    });
+  });
+})();
+
 /* Согласие на cookie. Метрика грузится только после «Принять»; выбор хранится год, изменить — «Настройки cookie» в подвале.
    Карте и другим виджетам: слушать событие site:consent или проверить siteConsent() === 'yes' */
 (function () {

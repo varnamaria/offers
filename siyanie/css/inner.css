@@ -109,13 +109,13 @@ b,strong{font-weight:500}                            /* жирного 700 ср�
 .faq p{padding-bottom:20px}
 
 /* заявка на фото: слева заголовок, справа форма в рамке; фото растворяется по краям */
-.order.on-photo{background:none;padding-block:var(--sec-l);scroll-margin-top:calc(var(--sec) - var(--sec-l) - 8px)} /* заголовок встаёт на ту же высоту, что у других разделов */
+.order.on-photo{background:none;padding-block:var(--sec);scroll-margin-top:-8px} /* отступы как у других разделов: форма компактнее (Мария 18.12) */
 .on-photo::before{content:"";position:absolute;left:30%;right:0;top:-10%;bottom:-10%;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 55% 50%,#5FE3C824,#5FE3C800 70%)}
 .formbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .formbg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:blur(1.5px) saturate(1.1) brightness(.9);--m:linear-gradient(90deg,transparent,#0008 18%,#000 40%,#000 70%,#0008 86%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
-.on-photo>.wrap{position:relative;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px)}
+.on-photo>.wrap{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,80px)} /* панель не шире 560 px (Мария 18.12) */
 .on-photo .stack{display:grid;gap:18px;color:var(--text);text-shadow:0 1px 14px #0E1719}
-.on-photo .panel{padding:clamp(20px,3.4vw,44px);border:1px solid #8CC9B0b3;background:#11222699;box-shadow:0 0 70px #5FE3C81c}
+.on-photo .panel{padding:clamp(20px,2.2vw,28px);border:1px solid #8CC9B0b3;background:#11222699;box-shadow:0 0 70px #5FE3C81c}
 .on-photo .ways{margin-top:20px}
 @media (min-width:521px){                            /* в панели поля по два в ряд */
   .on-photo .strip{grid-template-columns:1fr 1fr}
@@ -137,7 +137,7 @@ b,strong{font-weight:500}                            /* жирного 700 ср�
 
 @media (max-width:860px){
   .sec{scroll-margin-top:-16px}                      /* шапка 64 px, scroll-padding 80 */
-  .order.on-photo{scroll-margin-top:calc(var(--sec) - var(--sec-l) - 16px)}
+  .order.on-photo{scroll-margin-top:-16px}
   .sec>.wrap,.on-photo>.wrap{grid-template-columns:minmax(0,1fr);gap:18px}
   .hero{height:100svh}
   .hero img{object-position:58% 30%}                 /* яркий луч правее заголовка */
