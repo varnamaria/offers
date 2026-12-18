@@ -158,10 +158,10 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .ways a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--o-head);text-decoration:none}
 .ways a:hover{text-decoration:underline}
 .strip{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;border:1px solid var(--o-line)}
-.fld{position:relative;padding:14px 18px 10px}
+.fld{position:relative;padding:10px 16px 6px}                  /* ниже — Мария 18.12 */
 .fld+.fld{border-left:1px solid var(--o-line)}
 :is(.fld,.cell)>label{display:block;font:500 12px/1.3 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:var(--o-muted)}
-:is(.fld,.cell)>span{display:flex;align-items:center;gap:10px;height:42px;color:var(--o-head)}
+:is(.fld,.cell)>span{display:flex;align-items:center;gap:10px;height:36px;color:var(--o-head)}
 .fld svg{display:block;width:20px;height:20px;flex:none}
 :is(.fld,.cell)>span :is(input,select){width:100%;height:100%;min-width:0;padding:0;background:none;border:0;border-radius:0;color:var(--o-head);font:400 18px/1.2 var(--f-text);outline:0}
 .fld option{color:#21383C;background:#fff}
@@ -171,7 +171,7 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .cal-btn{display:grid;place-items:center;width:44px;height:44px;margin:0 -8px 0 -12px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
 .send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin-top:20px}
 .send .chk{grid-column:1}
-.send .btn{grid-column:2;grid-row:1;min-height:56px;min-width:240px;background:var(--o-btn);border-color:var(--o-btn);color:var(--o-btn-ink);outline-color:#21383C66}
+.send .btn{grid-column:2;grid-row:1;min-height:48px;min-width:220px;background:var(--o-btn);border-color:var(--o-btn);color:var(--o-btn-ink);outline-color:#21383C66}
 .send .btn:hover{background:var(--o-btn-hover)}
 .send .btn:focus-visible{outline-color:var(--sky)}
 .send :is(.hint,.err){grid-column:1/-1}
@@ -219,23 +219,24 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
   .ask :is(.lead-form,.strip){display:contents}
   .ask .dates{grid-column:1;grid-row:1/5;padding:0 32px 0 0;box-sizing:content-box;border-right:1px solid #F4F1E833;margin-right:32px}
   .ask .dates:focus-within{outline:0}
-  .ask .cell{padding:10px 16px 6px;border:1px solid var(--o-line)}
+  .ask .cell{padding:8px 14px 4px;border:1px solid var(--o-line)}
   .ask .cell:focus-within{outline:2px solid var(--sky);outline-offset:-2px}
-  .ask :is(.fld,.cell)>span{height:38px}
+  .ask :is(.fld,.cell)>span{height:32px}
   .ask-h{grid-column:2/4;grid-row:1;margin-bottom:14px;font-size:clamp(22px,2vw,26px);line-height:1.15}
   .ask .x{top:12px}
-  .ask .fld:not(.dates){padding:10px 16px 6px;border:1px solid var(--o-line)}
+  .ask .fld:not(.dates){padding:8px 14px 4px;border:1px solid var(--o-line)}
   .ask .fld:nth-child(2){grid-column:2;grid-row:2}
   .ask .fld:nth-child(3){grid-column:3;grid-row:2;border-left:0}
   .ask .fld:nth-child(4){grid-column:2/4;grid-row:3;border-top:0}
   .ask .send{grid-column:2/4;grid-row:4;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;margin-top:12px}
-  .ask .send .btn{grid-column:1;grid-row:auto;width:100%;min-height:48px}
+  .ask .send .btn{grid-column:1;grid-row:auto;justify-self:start;min-height:46px}   /* по ширине текста, не во всю форму — Мария 18.12 */
   .ask .hint{text-align:left;font-size:14px}
   .ask .cal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:36px;max-width:none;margin:10px 0 0;padding:0}
-  .ask .cal button{height:34px}
-  .ask .cal-top{height:36px}
-  .ask .cal-top :is(button,select,strong){height:36px;line-height:36px}
-  .ask .cal-days{min-height:244px}
+  .ask .cal button{height:30px}
+  .ask .cal-top{height:32px}
+  .ask .cal-top :is(button,select,strong){height:32px;line-height:32px}
+  .ask .cal-days b{padding:4px 0}
+  .ask .cal-days{min-height:212px}
   .ask .cal :is(button,select):focus-visible{outline-color:var(--sky)}
 }
 
