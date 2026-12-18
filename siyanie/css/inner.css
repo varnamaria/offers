@@ -127,7 +127,7 @@ b,strong{font-weight:500}                            /* жирного 700 ср�
   .on-photo .strip{grid-template-columns:1fr 1fr}
   .on-photo .fld:nth-child(3){border-left:0}
   .on-photo .fld:nth-child(n+3){border-top:1px solid var(--o-line)}
-  .on-photo .cal{position:absolute;z-index:5;left:-1px;top:100%;width:min(360px,calc(100vw - 2*var(--pad)));margin:0;border:1px solid var(--o-line);box-shadow:0 20px 40px #0E1719cc} /* выпадает поверх формы, поля не сдвигаются */
+  .on-photo .fld.dates .cal{position:absolute;z-index:5;left:-1px;top:100%;width:260px;max-width:none;margin:0;border:1px solid var(--o-line);box-shadow:0 20px 40px #0E1719cc} /* выпадает поверх формы, поля не сдвигаются */
 }
 
 @media (max-width:520px){                            /* панель уже экрана: подпись «Имя, по желанию» и три кнопки связи — в одну строку */

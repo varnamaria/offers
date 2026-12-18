@@ -85,7 +85,7 @@
     var view = first, from = null, to = null, mine = false;
 
     var inHead = !!fld.closest('#ask');
-    function fixed() { return inHead && desk.matches; }                     // календарь всегда открыт
+    function fixed() { return false; }                                      // календарь везде выпадает из поля дат (Мария 18.12; раньше в шапке был открыт всегда)
     function count() { return 1; }                                          // один месяц: форма в шапке компактнее (Мария 18.12)
     function month(d, add) { return new Date(d.getFullYear(), d.getMonth() + (add || 0), 1); }
     function day(d) { return cal.querySelector('[data-t="' + d.getTime() + '"]'); }

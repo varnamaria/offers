@@ -209,35 +209,35 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .cal-days .sel{background:var(--cal-sel);color:var(--cal-sel-ink);font-weight:500}
 .cal :is(button,select):focus-visible{outline:2px solid #2B8496;outline-offset:-2px}
 
-/* компьютер: слева даты и месяцы, справа заголовок, поля и кнопка; блок заявки в конце страницы не нужен — форма всегда под рукой.
+/* компьютер: форма шапки — окно 480 px прямо под бронью, первый экран виден по бокам, затемнение лёгкое; календарь выпадает из поля дат
+   (Мария 18.12, вариант А; заменяет полосу на всю ширину). Блок заявки в конце страницы не нужен — форма всегда под рукой.
    Исключение — .on-photo: форма на фото «Сияния» согласована клиентом и остаётся (Мария 16.12) */
 @media (min-width:861px){
   .js .order:not(.on-photo){display:none}
-  .ask,.night .ask{--cal-bg:none;--cal-ink:var(--o-head);--cal-muted:var(--o-muted);--cal-range:#F4F1E81F;--cal-sel:var(--o-btn);--cal-sel-ink:var(--o-btn-ink)}
-  /* компактно (Мария 18.12): один месяц, вся форма не шире 940 px, отступы и поля ниже */
-  .ask .wrap{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;max-width:960px;margin-inline:auto;padding-block:18px 22px}
-  .ask :is(.lead-form,.strip){display:contents}
-  .ask .dates{grid-column:1;grid-row:1/5;padding:0 32px 0 0;box-sizing:content-box;border-right:1px solid #F4F1E833;margin-right:32px}
-  .ask .dates:focus-within{outline:0}
-  .ask .cell{padding:8px 14px 4px;border:1px solid var(--o-line)}
-  .ask .cell:focus-within{outline:2px solid var(--sky);outline-offset:-2px}
+  .ask{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 32px));max-height:none;overflow:visible;border:1px solid var(--o-line)}
+  .hd.asking .ask{box-shadow:0 0 0 200vmax #0E171966,0 24px 48px #0E171999;clip-path:none}
+  .ask .wrap{padding:16px 20px 20px}
+  .ask-h{margin-bottom:12px;font-size:20px}
+  .ask .x{top:6px;right:8px}
+  .ask .strip{grid-template-columns:1fr 1fr}
+  .ask .fld{padding:8px 14px 4px}
+  .ask .fld:nth-child(3){border-left:0}
+  .ask .fld:nth-child(n+3){border-top:1px solid var(--o-line)}
   .ask :is(.fld,.cell)>span{height:32px}
-  .ask-h{grid-column:2/4;grid-row:1;margin-bottom:14px;font-size:clamp(22px,2vw,26px);line-height:1.15}
-  .ask .x{top:12px}
-  .ask .fld:not(.dates){padding:8px 14px 4px;border:1px solid var(--o-line)}
-  .ask .fld:nth-child(2){grid-column:2;grid-row:2}
-  .ask .fld:nth-child(3){grid-column:3;grid-row:2;border-left:0}
-  .ask .fld:nth-child(4){grid-column:2/4;grid-row:3;border-top:0}
-  .ask .send{grid-column:2/4;grid-row:4;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;margin-top:12px}
-  .ask .send .btn{grid-column:1;grid-row:auto;justify-self:start;min-height:46px}   /* по ширине текста, не во всю форму — Мария 18.12 */
+  .ask .send{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+  .ask .send .btn{grid-column:1;grid-row:auto;justify-self:start;min-height:46px}   /* по ширине текста — Мария 18.12 */
   .ask .hint{text-align:left;font-size:14px}
-  .ask .cal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:36px;max-width:none;margin:10px 0 0;padding:0}
-  .ask .cal button{height:30px}
-  .ask .cal-top{height:32px}
-  .ask .cal-top :is(button,select,strong){height:32px;line-height:32px}
-  .ask .cal-days b{padding:4px 0}
-  .ask .cal-days{min-height:212px}
-  .ask .cal :is(button,select):focus-visible{outline-color:var(--sky)}
+  .ask .fld.dates .cal{position:absolute;z-index:5;left:-1px;top:100%;width:260px;max-width:none;margin:0;border:1px solid var(--o-line);box-shadow:0 16px 32px #0E1719cc}   /* поверх формы, поля не сдвигаются */
+}
+/* компактный календарь и шрифт форм там, где мышь и широкий экран (Мария 18.12); на телефоне дни крупнее — под палец */
+@media (min-width:521px){
+  :is(.fld,.cell)>label{font-size:11px}
+  :is(.fld,.cell)>span :is(input,select){font-size:16px}
+  .fld.dates .cal{width:280px;max-width:100%;padding:10px 12px;font-size:14px}
+  .fld.dates .cal-top{grid-template-columns:32px minmax(0,1fr) 32px;height:32px}
+  .fld.dates .cal-top :is(button,select,strong){height:32px;font-size:15px}
+  .fld.dates .cal button{height:30px}
+  .fld.dates .cal-days b{padding:4px 0;font-size:12px}
 }
 
 /* кнопка заявки внизу телефона (решение 01.12 и 16.12); прячет js/site.js: окно cookie, открытая форма, блок заявки на экране */
