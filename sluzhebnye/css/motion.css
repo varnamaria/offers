@@ -1,0 +1,37 @@
+/* Простая анимация на всём сайте (Мария 18.12, снимает «без анимаций» от 27.11).
+   1) Блоки ниже первого экрана один раз плавно выезжают снизу: класс .rv ставит js/motion.js, без JS и при «меньше движения» всё видно сразу.
+   2) Кнопки, ссылки и значки мягко меняются при наведении. Подключается последним, после site.css и inner.css */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* кнопки: цвет плавно, при наведении приподнимаются и получают тень */
+.btn{transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s,transform .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #21383C33}
+.night .btn:hover,.on-photo .btn:hover{box-shadow:0 0 22px #8CC9B066}
+.btn:active{transform:none;box-shadow:none}
+
+/* ссылки разделов в шапке и в подвале: подчёркивание проявляется и поднимается к тексту */
+.row2 a,.ft li>a{text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:transparent;text-underline-offset:9px;transition:text-decoration-color .25s,text-underline-offset .25s,opacity .25s}
+.row2 a:is(:hover,[aria-current]){text-decoration-color:currentColor;text-underline-offset:6px}
+.ft li>a{text-underline-offset:6px}
+.ft li>a:hover{text-decoration-color:currentColor;text-underline-offset:3px}
+.drop>a:not(.btn){transition:padding-left .25s,color .25s}
+.drop>a:not(.btn):hover{padding-left:6px}
+
+/* значки связи и мелкие ссылки */
+.msgs a,.reach a,.ways a{transition:transform .25s,color .25s,opacity .25s}
+.msgs a:hover{transform:translateY(-2px)}
+.reach a:hover,.ways a:hover{opacity:.8}
+.chips a{transition:color .25s}
+.chips a::before{transition:background-color .25s,transform .25s}
+.chips a:hover::before{transform:rotate(45deg) scale(1.25)}
+.lnk{transition:color .25s,letter-spacing .25s}
+.lnk:hover{letter-spacing:.14em}
+.cardsrow a{transition:border-color .25s,transform .25s}
+.cardsrow a:hover{transform:translateY(-3px)}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}
+  .btn:hover,.msgs a:hover,.cardsrow a:hover{transform:none}
+}

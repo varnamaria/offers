@@ -5,12 +5,29 @@
   --head:#21383C; --text:#38525A; --icon:#587980; --link:#1F4D3B;
   --btn:#21383C; --btn-hover:#38575D; --ink:#F4F1E8; --sky:#5FB7C6;
   --dark:#21383C; --dark-text:#D3DEDF; --dark-muted:#A9BDBF;
-  --f-head:"Oswald","Arial Narrow",Arial,sans-serif;
-  --f-text:"Fira Sans","Segoe UI",Arial,sans-serif;
+  --f-head:"Oswald","Oswald Fallback","Arial Narrow",Arial,sans-serif;
+  --f-text:"Fira Sans","Fira Sans Fallback","Segoe UI",Arial,sans-serif;
   --pad:clamp(16px,3vw,40px); --gap:clamp(20px,3vw,40px); --air:clamp(48px,7vw,96px); --hd-h:122px;
-  --focus:#1F4D3B;
+  --focus:#1F4D3B; --btn-ink:#F4F1E8; --btn-line:#F4F1E899;
+  --accent:#587980; --edge:#B7C9C3; --edge-2:#B7C9C3; --dash:#78969C; --faint:#DCE8EA;   /* css/inner.css: знаки и ссылки-акценты, рамки карточек и плиток, пунктир, сетка графика */
   --nf-h:clamp(480px,72svh,680px); --nf-num:min(calc(var(--nf-h) - var(--hd-h) - 30px),26vw,430px); --nf-right:max(var(--pad),calc(50vw - 760px)); --nf-k:.68;
 }
+/* ночная страница — <body class="night"> («Северное сияние»): фон и кнопка «ягель», клюквы нет. Форма — ниже, .night :is(.order,.ask) */
+.night{
+  --bg:#0E1719; --fog:#1A282B; --line:#FFFFFF1F; --head:#EDEBE2; --text:#B3C0C2; --icon:#82918F; --link:#EDEBE2;
+  --btn:#8CC9B0; --btn-hover:#A9DAC5; --btn-ink:#0E1719; --btn-line:#0E171966;
+  --dark:#0E1719; --dark-text:#B3C0C2; --dark-muted:#82918F; --focus:var(--sky);
+  --accent:#5FE3C8; --edge:#FFFFFF40; --edge-2:#FFFFFF26; --dash:#FFFFFF55; --faint:#FFFFFF10;
+}
+/* белые окна на ночной странице остаются дневными; окно cookie — ночное (Мария 18.12) */
+.night :is(.sent,.skip){
+  --line:#B7C9C3; --fog:#E6EFF0; --head:#21383C; --text:#38525A; --icon:#587980; --link:#1F4D3B; --focus:#1F4D3B;
+  --btn:#21383C; --btn-hover:#38575D; --btn-ink:#F4F1E8; --btn-line:#F4F1E899;
+  color:var(--text);
+}
+.night .ft{border-top:1px solid var(--line)}          /* подвал того же цвета, что страница */
+html:has(.night){background:#0E1719;color-scheme:dark}
+.night :is(.ask,.order,.sent){color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--f-text);overflow-x:clip}
@@ -25,10 +42,12 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .wrap{max-width:calc(1200px + 2*var(--pad));margin-inline:auto;padding-inline:var(--pad);width:100%}
 .lab{font:500 12px/1.3 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:var(--icon)}
 .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--head)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:15px 26px;background:var(--btn);color:var(--ink);border:1px solid var(--btn);border-radius:0;outline:1px solid #F4F1E899;outline-offset:-4px;font:500 16px/1 var(--f-text);text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:15px 26px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:0;outline:1px solid var(--btn-line);outline-offset:-4px;font:500 16px/1 var(--f-text);text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--btn-hover)}
 .btn.light{background:var(--ink);border-color:var(--ink);color:var(--head);outline-color:#21383C55}
 .btn.light:hover{background:#fff}
+.night .btn.light{background:var(--btn);border-color:var(--btn);color:var(--btn-ink);outline-color:var(--btn-line)}
+.night .btn.light:hover{background:var(--btn-hover)}
 :is(a,button,summary,input,select):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 :is(.ft,.order,.ask,.drop,.stick,.photo .hd,.hd.solid){--focus:var(--sky)}   /* на тёмном фоне рамка фокуса голубая, на светлом она не видна */
 .ico{width:24px;height:24px;flex:none}
@@ -67,9 +86,14 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .drop>a:not(.btn){padding:13px 0;border-bottom:1px solid #F4F1E833;color:inherit;text-decoration:none;font:500 16px/1.2 var(--f-head);letter-spacing:.08em;text-transform:uppercase}
 .drop .msgs{margin:10px 0 10px -7px}
 .drop .btn{border-color:#F4F1E8aa}
+.share{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.share .ico{width:20px;height:20px}
+.share:hover span{text-decoration:underline}
+.drop .share{justify-self:start;margin-top:12px;font:400 15px/1.2 var(--f-text)}
 .row2{display:flex;justify-content:center;gap:36px;padding:0 40px 10px;font:500 14px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase}
 .row2 a{color:inherit;text-decoration:none;padding:12px 0 8px;white-space:nowrap}
-.row2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.row2 a:is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.drop a[aria-current]{border-bottom-color:currentColor}
 .hd:has(.menu[open]) .row2{visibility:hidden}   /* те же разделы уже в меню, панель накрывает половину ряда */
 .hd.solid .row2{display:none}
 .hd.solid .row1{padding-bottom:18px}
@@ -84,6 +108,9 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .ft li>a,.ft li button{display:inline-block;padding:5px 0;color:inherit;text-decoration:none;font:inherit;background:none;border:0;cursor:pointer;text-align:left;overflow-wrap:anywhere}
 .ft li>:is(a,button):hover{text-decoration:underline}
 .ft .msgs{color:var(--ink);margin-left:-7px}
+.ft li .share{display:inline-flex;padding:0}
+.ft li .share:hover{text-decoration:none}
+.share[hidden],.ft li .share[hidden]{display:none}
 .ft .self{font-size:13px;padding-top:4px}
 .ft .bottom{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:end;gap:32px;margin-top:24px}
 .ft .bottom .mc-credit{justify-content:flex-start;margin:0;padding:0 0 12px;text-align:left}
@@ -131,10 +158,10 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .ways a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--o-head);text-decoration:none}
 .ways a:hover{text-decoration:underline}
 .strip{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;border:1px solid var(--o-line)}
-.fld{position:relative;padding:14px 18px 10px}
+.fld{position:relative;padding:10px 16px 6px}                  /* ниже — Мария 18.12 */
 .fld+.fld{border-left:1px solid var(--o-line)}
 :is(.fld,.cell)>label{display:block;font:500 12px/1.3 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:var(--o-muted)}
-:is(.fld,.cell)>span{display:flex;align-items:center;gap:10px;height:42px;color:var(--o-head)}
+:is(.fld,.cell)>span{display:flex;align-items:center;gap:10px;height:36px;color:var(--o-head)}
 .fld svg{display:block;width:20px;height:20px;flex:none}
 :is(.fld,.cell)>span :is(input,select){width:100%;height:100%;min-width:0;padding:0;background:none;border:0;border-radius:0;color:var(--o-head);font:400 18px/1.2 var(--f-text);outline:0}
 .fld option{color:#21383C;background:#fff}
@@ -144,13 +171,13 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .cal-btn{display:grid;place-items:center;width:44px;height:44px;margin:0 -8px 0 -12px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
 .send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin-top:20px}
 .send .chk{grid-column:1}
-.send .btn{grid-column:2;grid-row:1;min-height:56px;min-width:240px;background:var(--o-btn);border-color:var(--o-btn);color:var(--o-btn-ink);outline-color:#21383C66}
+.send .btn{grid-column:2;grid-row:1;min-height:48px;min-width:220px;background:var(--o-btn);border-color:var(--o-btn);color:var(--o-btn-ink);outline-color:#21383C66}
 .send .btn:hover{background:var(--o-btn-hover)}
 .send .btn:focus-visible{outline-color:var(--sky)}
 .send :is(.hint,.err){grid-column:1/-1}
 .hint{font-size:15px;line-height:1.45;text-align:right}
-.chk{display:flex;gap:12px;align-items:flex-start;padding-block:6px;font-size:15px;line-height:1.45;cursor:pointer}
-.chk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--sky)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding-block:4px;font-size:13px;line-height:1.4;cursor:pointer}
+.chk input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--sky)}
 .chk a{color:var(--o-head)}
 .err{margin:0;color:var(--o-err);font:400 14px/1.4 var(--f-text)}
 .status:empty,.fail{display:none}
@@ -182,33 +209,36 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .cal-days .sel{background:var(--cal-sel);color:var(--cal-sel-ink);font-weight:500}
 .cal :is(button,select):focus-visible{outline:2px solid #2B8496;outline-offset:-2px}
 
-/* компьютер: слева даты и месяцы, справа заголовок, поля и кнопка; блок заявки в конце страницы не нужен — форма всегда под рукой */
+/* компьютер: форма шапки — окно 480 px прямо под бронью, первый экран виден по бокам, затемнение лёгкое; календарь выпадает из поля дат
+   (Мария 18.12, вариант А; заменяет полосу на всю ширину). Блок заявки в конце страницы не нужен — форма всегда под рукой.
+   Исключение — .on-photo: форма на фото «Сияния» согласована клиентом и остаётся (Мария 16.12) */
 @media (min-width:861px){
-  .js .order{display:none}
-  .ask{--cal-bg:none;--cal-ink:var(--o-head);--cal-muted:var(--o-muted);--cal-range:#F4F1E81F;--cal-sel:var(--o-btn);--cal-sel-ink:var(--o-btn-ink)}
-  .ask .wrap{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding-block:28px 32px}
-  .ask :is(.lead-form,.strip){display:contents}
-  .ask .dates{grid-column:1;grid-row:1/5;padding:0 clamp(24px,3vw,48px) 0 0;box-sizing:content-box;border-right:1px solid #F4F1E833;margin-right:clamp(24px,3vw,48px)}
-  .ask .dates:focus-within{outline:0}
-  .ask .cell{padding:12px 18px 8px;border:1px solid var(--o-line)}
-  .ask .cell:focus-within{outline:2px solid var(--sky);outline-offset:-2px}
-  .ask-h{grid-column:2/4;grid-row:1;margin-bottom:20px;font-size:clamp(26px,2.5vw,34px);line-height:1.15}
-  .ask .x{top:22px}
-  .ask .fld:not(.dates){padding:12px 18px 8px;border:1px solid var(--o-line)}
-  .ask .fld:nth-child(2){grid-column:2;grid-row:2}
-  .ask .fld:nth-child(3){grid-column:3;grid-row:2;border-left:0}
-  .ask .fld:nth-child(4){grid-column:2/4;grid-row:3;border-top:0}
-  .ask .send{grid-column:2/4;grid-row:4;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;margin-top:14px}
-  .ask .send .btn{grid-column:1;grid-row:auto;width:100%}
-  .ask .hint{text-align:left}
-  .ask .cal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:36px;max-width:none;margin:14px 0 0;padding:0}
-  .ask .cal button{height:38px}
-  .ask .cal-top{height:40px}
-  .ask .cal-top :is(button,select,strong){height:40px;line-height:40px}
-  .ask .cal-days{min-height:270px}
-  .ask .cal :is(button,select):focus-visible{outline-color:var(--sky)}
+  .js .order:not(.on-photo){display:none}
+  .ask{position:absolute;top:calc(100% - 6px);left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 32px));max-height:none;overflow:visible;border:1px solid var(--o-line)}
+  .hd.asking .ask{box-shadow:0 0 0 200vmax #0E171966,0 24px 48px #0E171999;clip-path:none}
+  .ask .wrap{padding:16px 20px 20px}
+  .ask-h{margin-bottom:12px;font-size:20px}
+  .ask .x{top:6px;right:8px}
+  .ask .strip{grid-template-columns:1fr 1fr}
+  .ask .fld{padding:8px 14px 4px}
+  .ask .fld:nth-child(3){border-left:0}
+  .ask .fld:nth-child(n+3){border-top:1px solid var(--o-line)}
+  .ask :is(.fld,.cell)>span{height:32px}
+  .ask .send{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+  .ask .send .btn{grid-column:1;grid-row:auto;justify-self:start;min-height:46px}   /* по ширине текста — Мария 18.12 */
+  .ask .hint{text-align:left;font-size:14px}
+  .ask .fld.dates .cal{position:absolute;z-index:5;left:-1px;top:100%;width:260px;max-width:none;margin:0;border:1px solid var(--o-line);box-shadow:0 16px 32px #0E1719cc}   /* поверх формы, поля не сдвигаются */
 }
-@media (min-width:1140px){.ask .wrap{grid-template-columns:624px minmax(0,1fr) minmax(0,1fr)}}
+/* компактный календарь и шрифт форм там, где мышь и широкий экран (Мария 18.12); на телефоне дни крупнее — под палец */
+@media (min-width:521px){
+  :is(.fld,.cell)>label{font-size:11px}
+  :is(.fld,.cell)>span :is(input,select){font-size:16px}
+  .fld.dates .cal{width:280px;max-width:100%;padding:10px 12px;font-size:14px}
+  .fld.dates .cal-top{grid-template-columns:32px minmax(0,1fr) 32px;height:32px}
+  .fld.dates .cal-top :is(button,select,strong){height:32px;font-size:15px}
+  .fld.dates .cal button{height:30px}
+  .fld.dates .cal-days b{padding:4px 0;font-size:12px}
+}
 
 /* кнопка заявки внизу телефона (решение 01.12 и 16.12); прячет js/site.js: окно cookie, открытая форма, блок заявки на экране */
 .stick{display:none}
@@ -245,6 +275,13 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .cookie p{grid-row:1/3;max-width:76ch}
 .cookie .btn{min-width:200px}
 .cookie .no{min-height:40px;background:none;border:0;padding:0 8px;justify-self:center;font:inherit;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ночью окно в цветах страницы и ниже: на компьютере кнопки в один ряд с текстом (Мария 18.12) */
+.night .cookie{background:#142327;border-top-color:#FFFFFF2E;box-shadow:0 -6px 28px #0009;line-height:1.45}
+@media (min-width:861px){
+  .night .cookie{grid-template-columns:minmax(0,1fr) auto auto;column-gap:24px;padding-block:10px;font-size:14px}
+  .night .cookie p{grid-row:auto;max-width:none}
+  .night .cookie .btn{min-width:160px}
+}
 
 @media (max-width:1060px){.row2{gap:22px}.book .f:nth-child(2){display:none}}
 @media (max-width:860px){
@@ -298,4 +335,4 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
   .hint{text-align:left}
 }
 @media (min-width:1600px){:root{--nf-k:.86}}
-@media print{.hd,.ft,.cookie,.toc,.scene,.stick{display:none}body{padding:0!important}main,.under{margin:0;padding:0}.txt{max-width:none}}
+@media print{.night{--bg:#fff;--head:#21383C;--text:#21383C;--icon:#587980;--accent:#587980;--line:#B7C9C3;--edge:#B7C9C3;--edge-2:#B7C9C3}.hd,.ft,.cookie,.toc,.scene,.stick{display:none}body{padding:0!important}main,.under{margin:0;padding:0}.txt{max-width:none}}

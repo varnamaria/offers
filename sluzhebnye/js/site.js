@@ -3,7 +3,7 @@
 (function () {
   var hd = document.querySelector('.hd'), menu = document.querySelector('.menu'), ask = document.getElementById('ask');
   if (!hd) return;
-  var opener = null, openers = document.querySelectorAll('[data-ask],a[href$="#zayavka"]');   // ссылки на блок заявки тоже открывают форму
+  var opener = null, openers = document.querySelectorAll('[data-ask]'), block = document.getElementById('zayavka');
   document.documentElement.classList.add('js');
   hd.classList.add('live');
   function paint() { hd.classList.toggle('solid', window.scrollY > 24 || !!ask && !ask.hidden); }
@@ -27,18 +27,25 @@
     a.setAttribute('aria-controls', 'ask');
     a.setAttribute('aria-expanded', 'false');
     a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } });
+    a.addEventListener('click', function (e) { e.preventDefault(); openAsk(a); });
+  });
+  function openAsk(a) {
+    opener = menu.contains(a) ? menu.querySelector('summary') : a;   // кнопка из меню спрячется вместе с ним
+    menu.open = false;
+    toggleAsk(true);
+    var want = a.dataset.ask || '';
+    if (want === 'dates') ask.querySelector('.cal-btn').dispatchEvent(new Event('site:open'));
+    else if (want) ask.querySelector('[name=' + want + ']').focus();
+    else document.getElementById('ask-h').focus();
+  }
+  // обычная ссылка на блок заявки (оглавление): блок виден — прокрутка к нему, спрятан — открываем форму в шапке
+  if (ask) document.querySelectorAll('a[href$="#zayavka"]:not([data-ask])').forEach(function (a) {
     a.addEventListener('click', function (e) {
+      if (block && block.offsetParent) { closeAsk(false); return; }
       e.preventDefault();
-      opener = menu.contains(a) ? menu.querySelector('summary') : a;   // кнопка из меню спрячется вместе с ним
-      menu.open = false;
-      toggleAsk(true);
-      var want = a.dataset.ask || '';
-      if (want === 'dates') ask.querySelector('.cal-btn').dispatchEvent(new Event('site:open'));
-      else if (want) ask.querySelector('[name=' + want + ']').focus();
-      else document.getElementById('ask-h').focus();
+      openAsk(a);
     });
   });
-  var block = document.getElementById('zayavka');
   if (ask && location.hash === '#zayavka' && !(block && block.offsetParent)) toggleAsk(true);   // пришли по ссылке на блок, а он спрятан
   if (ask) ask.querySelector('[data-ask-close]').addEventListener('click', function () { closeAsk(true); });
   menu.addEventListener('toggle', function () { if (menu.open) closeAsk(false); document.dispatchEvent(new Event('site:overlay')); });
@@ -78,8 +85,8 @@
     var view = first, from = null, to = null, mine = false;
 
     var inHead = !!fld.closest('#ask');
-    function fixed() { return inHead && desk.matches; }                     // календарь всегда открыт
-    function count() { return fixed() && wide.matches ? 2 : 1; }            // сколько месяцев видно
+    function fixed() { return false; }                                      // календарь везде выпадает из поля дат (Мария 18.12; раньше в шапке был открыт всегда)
+    function count() { return 1; }                                          // один месяц: форма в шапке компактнее (Мария 18.12)
     function month(d, add) { return new Date(d.getFullYear(), d.getMonth() + (add || 0), 1); }
     function day(d) { return cal.querySelector('[data-t="' + d.getTime() + '"]'); }
     function arrow(step, off) { return '<button type="button" data-go="' + step + '" aria-label="' + (step < 0 ? 'Предыдущий' : 'Следующий') + ' месяц"' + (off ? ' disabled' : '') + '>' + ARROW + '</button>'; }
@@ -249,15 +256,33 @@
   sent.addEventListener('click', function (e) { if (e.target === sent || e.target.closest('[data-close]')) sent.close(); });
 })();
 
-/* Кнопка заявки внизу телефона: прячем, пока открыты окно cookie, меню или форма и пока блок заявки на экране */
+/* Кнопка заявки внизу телефона: прячем, пока открыты окно cookie, меню или форма и пока на экране блок заявки или кнопка первого экрана */
 (function () {
   var stick = document.querySelector('.stick');
   if (!stick) return;
-  var cookie = document.getElementById('cookie'), ask = document.getElementById('ask'), menu = document.querySelector('.menu'), block = document.getElementById('zayavka'), near = false;
-  function paint() { stick.hidden = near || !!cookie && !cookie.hidden || !!ask && !ask.hidden || !!menu && menu.open; }
-  if (block && 'IntersectionObserver' in window) new IntersectionObserver(function (list) { near = list[list.length - 1].isIntersecting; paint(); }).observe(block);
+  var cookie = document.getElementById('cookie'), ask = document.getElementById('ask'), menu = document.querySelector('.menu'), seen = [];
+  function paint() { stick.hidden = seen.length > 0 || !!cookie && !cookie.hidden || !!ask && !ask.hidden || !!menu && menu.open; }
+  if ('IntersectionObserver' in window) {
+    var eye = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { seen = seen.filter(function (n) { return n !== x.target; }); if (x.isIntersecting) seen.push(x.target); });
+      paint();
+    });
+    document.querySelectorAll('#zayavka,.hero .btn').forEach(function (n) { eye.observe(n); });
+  }
   ['site:overlay', 'site:cookie'].forEach(function (n) { document.addEventListener(n, paint); });
   paint();
+})();
+
+/* График по месяцам: на телефоне листается вбок и открывается на месяце с классом start (без JS — с первого) */
+(function () {
+  document.querySelectorAll('.chart').forEach(function (ch) {
+    var start = ch.querySelector('.start'), label = ch.querySelector('.rl');
+    function paint() { ch.classList.toggle('end', ch.scrollLeft + ch.clientWidth >= ch.scrollWidth - 4); }
+    ch.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+    if (start) ch.scrollLeft = start.offsetLeft - label.offsetWidth;
+    paint();
+  });
 })();
 
 /* Содержание документов: на телефоне свёрнуто, на компьютере раскрыто всегда */
@@ -267,6 +292,34 @@
   function paint() { box.open = wide.matches; box.querySelector('summary').tabIndex = wide.matches ? -1 : 0; }
   wide.addEventListener('change', paint);
   paint();
+})();
+
+/* «Позвать друзей»: на телефоне — окно «Поделиться», на компьютере ссылка копируется, надпись на 2,5 с меняется */
+(function () {
+  var touch = window.matchMedia('(pointer:coarse)');
+  function url() { var c = document.querySelector('link[rel="canonical"]'); return c && !/\[/.test(c.href) ? c.href : location.href.split('#')[0]; }
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t); t.select();
+    var ok = document.execCommand('copy');
+    t.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  }
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    var label = b.querySelector('span'), base = label.textContent, timer;
+    label.setAttribute('aria-live', 'polite');
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      if (navigator.share && touch.matches) { navigator.share({ title: document.title, url: url() }).catch(function () {}); return; }
+      copy(url()).then(function () {
+        label.textContent = 'Ссылка скопирована';
+        clearTimeout(timer);
+        timer = setTimeout(function () { label.textContent = base; }, 2500);
+      }, function () { window.prompt('Скопируйте ссылку', url()); });
+    });
+  });
 })();
 
 /* Согласие на cookie. Метрика грузится только после «Принять»; выбор хранится год, изменить — «Настройки cookie» в подвале.

@@ -1,0 +1,177 @@
+/* Внутренние страницы: «Северное сияние», дальше «Рыбалка», «Жильё», «Цены», «Фото». Подключается после site.css.
+   Вид — «Сияние» v16 (согласовано клиентом 10.12, правки под ноутбук 16.12). Цвета только переменными: день — :root, ночь — .night в site.css.
+   Раздел страницы: <section class="sec" id="…"><div class="wrap"><h2>…</h2><div class="body">…</div></div></section> */
+:root{--sec:clamp(40px,min(5vw,7vh),64px);--sec-l:clamp(72px,min(9vw,13vh),128px)} /* отступы зависят и от высоты окна */
+b,strong{font-weight:500}                            /* жирного 700 среди файлов шрифтов нет */
+/* разрядка заголовков — общая из site.css, .04em, на всех страницах (Мария 18.12) */
+
+/* первый экран: фото на весь экран, снизу переходит в фон страницы */
+.hero{position:relative;height:100vh;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:calc(100% - 2px);object-fit:cover;object-position:60% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0B1416a6 0%,#0B141600 22%),linear-gradient(90deg,#0E1719d9 0%,#0E171966 40%,transparent 65%),linear-gradient(0deg,#0E1719 0%,#0E1719e6 12%,#0E171980 30%,#0E171900 55%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(48px,10vh,128px)}
+.hero h1{font-size:clamp(44px,min(6.4vw,12.5vh),96px);line-height:1.12;color:var(--ink);max-width:9.5em}
+.facts{display:flex;flex-wrap:wrap;gap:16px 0;list-style:none;margin:32px 0 36px;padding:0}
+.facts li{padding:0 28px;border-left:1px solid #F4F1E873;display:grid;gap:4px}
+.facts li:first-child{padding-left:0;border-left:0}
+.facts b{font:500 18px/1.2 var(--f-head);color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.facts span{font:500 12px/1.3 var(--f-text);text-transform:uppercase;letter-spacing:.1em;color:#C9D8DA}
+
+/* всё ниже первого экрана; ночью под разделами слабое свечение волнами */
+.flow{position:relative}
+.glowbg{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(60% 9% at 68% 0%,#5FE3C826,#5FE3C800 72%),
+  radial-gradient(45% 7% at 15% 6%,#2FB8B01c,#2FB8B000 72%),
+  radial-gradient(50% 7% at 85% 22%,#2FB8B014,#2FB8B000 72%),
+  radial-gradient(70% 8% at 45% 37%,#5FE3C81f,#5FE3C800 72%),
+  radial-gradient(45% 7% at 20% 52%,#2FB8B01a,#2FB8B000 72%),
+  radial-gradient(55% 7% at 75% 58%,#5FE3C81a,#5FE3C800 72%),
+  radial-gradient(50% 7% at 30% 78%,#2FB8B012,#2FB8B000 72%),
+  radial-gradient(60% 8% at 70% 96%,#2FB8B014,#2FB8B000 72%);
+  -webkit-mask:linear-gradient(180deg,transparent,#000 520px);mask:linear-gradient(180deg,transparent,#000 520px)}
+
+/* раздел: заголовок 4/12, содержание 8/12 */
+.sec{position:relative;z-index:1;padding-block:var(--sec);scroll-margin-top:-8px} /* шапка 88 px, а scroll-padding общий 96 */
+.sec>.wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px);align-items:start}
+.sec>.wrap>*{min-width:0}
+.sec h2{font-size:clamp(26px,2.6vw,38px);line-height:1.1}
+.sec .body{display:grid;gap:22px;min-width:0}
+.sec .full{grid-column:1/-1}
+.sec.first{padding-top:var(--sec-l)}
+.sec.last{padding-bottom:var(--sec-l)}
+.sec.first .lead{font-size:clamp(19px,1.7vw,23px);line-height:1.5}
+.lnk::after{content:"";position:absolute;inset:-14px 0}   /* палец попадает: зона нажатия 47 px, вид прежний */
+.lnk{position:relative;justify-self:start;padding-bottom:4px;border-bottom:1px solid currentColor;font:500 14px/1 var(--f-head);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);text-decoration:none}
+
+/* оглавление страницы; ромб — общий знак */
+.chips{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+.chips a{display:inline-flex;align-items:center;gap:10px;padding:6px 0;font:500 14px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.08em;color:var(--head);text-decoration:none}
+.chips a::before{content:"";width:7px;height:7px;border:1.5px solid var(--accent);transform:rotate(45deg)}
+.chips a:hover{color:var(--accent)}
+.chips a:hover::before{background:var(--accent)}
+
+/* рисунок-маска: цвет берёт из --accent, файл — в style самой иконки */
+.pic{display:block;background:var(--accent);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+
+/* три условия */
+.conds{list-style:none;margin:6px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.conds li{border:1px solid var(--edge);padding:16px;display:grid;align-content:start;gap:8px;font-size:14px;line-height:1.4}
+.conds .pic{width:76px;height:50px;-webkit-mask-position:left center;mask-position:left center}
+.conds b{font:500 16px/1.15 var(--f-head);text-transform:uppercase;letter-spacing:.04em;color:var(--head)}
+
+/* график по месяцам: 24 колонки, по две на месяц. Полосы — .s и .g спокойные, .a главная, .hit — подсветка месяцев */
+.chart{overflow-x:auto;padding:4px 0 8px}
+.gantt{position:relative;min-width:820px;display:grid;grid-template-columns:120px repeat(24,1fr);grid-template-rows:auto repeat(3,34px)}
+.mo{grid-row:1;text-align:center;font:500 12px/1 var(--f-head);letter-spacing:.12em;text-transform:uppercase;color:var(--icon);padding-bottom:10px;border-left:1px solid var(--faint)}
+.mo.on{color:var(--head)}
+.hit{grid-column:10/14;grid-row:1/5;margin:-4px 0 -6px;background:linear-gradient(180deg,#5FE3C818,#5FE3C824)}
+.rl{grid-column:1;position:sticky;left:0;z-index:2;align-self:stretch;display:flex;align-items:center;background:var(--bg);font:500 16px/1 var(--f-head);text-transform:uppercase;letter-spacing:.06em;color:var(--head)}
+.rl.a{color:var(--accent)}
+.trk{grid-column:2/-1;align-self:center;height:20px;background:var(--faint);opacity:.45}
+.bar{position:relative;z-index:1;align-self:center;height:12px;border-radius:999px}
+.bar.s{background:var(--text)}
+.bar.g{background:var(--icon)}
+.bar.a{height:18px;background:var(--accent)}
+.chart-note{margin-top:12px}
+.swipe{display:none;align-items:center;gap:8px;margin-bottom:8px;color:var(--accent)}
+.swipe i{position:relative;width:28px;height:1px;background:currentColor;animation:swipe 1.6s ease-in-out infinite}
+.swipe i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+@keyframes swipe{50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.swipe i{animation:none}}
+
+/* плитки-ссылки на разделы */
+.cardsrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.cardsrow a{display:grid;align-content:center;justify-items:center;row-gap:8px;aspect-ratio:1;min-width:0;padding:14px;border:1px solid var(--edge-2);text-align:center;text-decoration:none;color:var(--text);transition:border-color .2s}
+.cardsrow .pic{width:104px;height:78px}
+.cardsrow b{font:500 16px/1.2 var(--f-head);text-transform:uppercase;color:var(--head);transition:color .2s}
+.cardsrow b::after{content:" →";color:var(--accent)}
+.cardsrow span:not(.pic){font-size:13px;line-height:1.4}
+.cardsrow a:hover{border-color:var(--btn)}
+.cardsrow a:hover b{color:var(--accent)}
+
+/* схема маршрута */
+.rmap{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.rmap::before{content:"";position:absolute;left:12.5%;right:12.5%;top:7px;border-top:1.5px dashed var(--dash)}
+.rmap li{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:6px;padding:0 8px}
+.rmap li::before{content:"";width:14px;height:14px;border:1.5px solid var(--accent);background:var(--bg);margin-bottom:6px}
+.rmap li:last-child::before{background:var(--accent)}
+.rmap b{font:500 16px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.05em;color:var(--head)}
+.rmap span{font-size:14px;line-height:1.45;color:var(--icon)}
+
+/* частые вопросы: последний блок страницы */
+.faq .body{gap:0}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;color:var(--head)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;align-self:center;width:9px;height:9px;margin-right:4px;border:1.5px solid var(--accent);transform:rotate(45deg)}
+.faq [open] summary::after{background:var(--accent)}
+.faq p{padding-bottom:20px}
+
+/* заявка на фото: слева заголовок, справа форма в рамке; фото растворяется по краям */
+.order.on-photo{background:none;padding-block:var(--sec);scroll-margin-top:-8px} /* отступы как у других разделов: форма компактнее (Мария 18.12) */
+.on-photo::before{content:"";position:absolute;left:30%;right:0;top:-10%;bottom:-10%;z-index:-1;pointer-events:none;background:radial-gradient(50% 50% at 55% 50%,#5FE3C824,#5FE3C800 70%)}
+.formbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.formbg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:blur(1.5px) saturate(1.1) brightness(.9);--m:linear-gradient(90deg,transparent,#0008 18%,#000 40%,#000 70%,#0008 86%,transparent),linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);-webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+.on-photo>.wrap{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,80px)} /* панель не шире 560 px (Мария 18.12) */
+.on-photo .stack{display:grid;gap:18px;color:var(--text);text-shadow:0 1px 14px #0E1719}
+.on-photo .panel{padding:clamp(20px,2.2vw,28px);border:1px solid #8CC9B0b3;background:#11222699;box-shadow:0 0 70px #5FE3C81c}
+.on-photo .ways{margin-top:20px}
+/* согласие длинное (Мария 18.12): кнопка под ним, по ширине текста; на телефоне — во всю ширину (правило в site.css) */
+.on-photo .send{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.on-photo .send .btn{grid-column:1;grid-row:auto;min-height:46px}
+@media (min-width:521px){.on-photo .send .btn{justify-self:start}}
+@media (min-width:861px){.on-photo .fld{padding:8px 14px 4px}.on-photo .fld>span{height:32px}}   /* поля как в форме шапки */
+.on-photo .hint{text-align:left}
+@media (min-width:521px){                            /* в панели поля по два в ряд */
+  .on-photo .strip{grid-template-columns:1fr 1fr}
+  .on-photo .fld:nth-child(3){border-left:0}
+  .on-photo .fld:nth-child(n+3){border-top:1px solid var(--o-line)}
+  .on-photo .fld.dates .cal{position:absolute;z-index:5;left:-1px;top:100%;width:260px;max-width:none;margin:0;border:1px solid var(--o-line);box-shadow:0 20px 40px #0E1719cc} /* выпадает поверх формы, поля не сдвигаются */
+}
+
+@media (max-width:520px){                            /* панель уже экрана: подпись «Имя, по желанию» и три кнопки связи — в одну строку */
+  .on-photo .panel{padding:12px 12px 16px}
+  .on-photo :is(.fld,.cell)>label{letter-spacing:.05em}
+  .on-photo .ways{column-gap:14px;margin-top:14px;justify-content:space-between}
+  .on-photo .ways a{gap:6px;font-size:16px}
+}
+
+/* ночь: свечение у главных знаков */
+.night .bar.a{box-shadow:0 0 18px #5FE3C899,0 0 4px #5FE3C8}
+.night .rmap li:last-child::before{box-shadow:0 0 14px #5FE3C8aa}
+
+@media (max-width:860px){
+  .sec{scroll-margin-top:-16px}                      /* шапка 64 px, scroll-padding 80 */
+  .order.on-photo{scroll-margin-top:-16px}
+  .sec>.wrap,.on-photo>.wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hero{height:100svh}
+  .hero img{object-position:58% 30%}                 /* яркий луч правее заголовка */
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .facts{gap:14px 28px}
+  .facts li{padding:0;border-left:0}
+  .sec.first .chips{order:1}                         /* сначала абзац, потом оглавление */
+  .chips a{min-height:44px;padding:0}
+  .chips{gap:0}
+  /* карточки и плитки: иконка слева от текста */
+  .conds,.cardsrow{grid-template-columns:minmax(0,1fr)}
+  .conds li,.cardsrow a{grid-template-columns:76px 1fr;grid-template-rows:auto 1fr;column-gap:16px;row-gap:4px;align-content:center;padding:16px}
+  .cardsrow a{aspect-ratio:auto;justify-items:start;text-align:left}
+  .conds .pic,.cardsrow .pic{grid-row:1/3;align-self:center;width:76px}
+  .cardsrow .pic{height:60px}
+  /* график листается вбок; край тает, пока не дошли до конца (без JS не тает, чтобы не спрятать последний месяц) */
+  .swipe{display:flex}
+  .js .chart:not(.end){-webkit-mask:linear-gradient(90deg,#000 80%,#0000);mask:linear-gradient(90deg,#000 80%,#0000)}
+  .gantt{grid-template-columns:92px repeat(24,1fr)}
+  .gantt::before{content:"";grid-column:1;grid-row:1;position:sticky;left:0;z-index:2;background:var(--bg)} /* месяцы не просвечивают над подписями */
+  .rl{font-size:14px}
+  /* подписи карточек, плиток и схемы пути на телефоне крупнее, в схеме цвет основного текста (Мария 18.12) */
+  .conds li,.cardsrow span:not(.pic),.rmap span{font-size:15px;line-height:1.45}
+  .rmap span{color:var(--text)}
+  .rmap{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  .rmap::before{display:none}
+  .rmap li{grid-template-columns:14px 1fr;column-gap:16px;justify-items:start;text-align:left;padding:0}
+  .rmap li::before{grid-row:1/3;margin:3px 0 0}
+  .rmap li:not(:last-child)::after{content:"";position:absolute;left:7px;top:17px;bottom:-21px;border-left:1.5px dashed var(--dash)}
+}
+@media print{.glowbg,.formbg,.hero img,.hero::after,.order{display:none}.hero{height:auto;min-height:0}.hero :is(h1,b,span){color:#21383C}.sec{break-inside:avoid}}
