@@ -255,7 +255,8 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
 .doc h1{font-size:clamp(26px,3.2vw,44px);line-height:1.12;max-width:980px;margin-bottom:clamp(28px,4vw,56px)}
 .doc .cols{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap);align-items:start}
 .toc{grid-column:1/5;position:sticky;top:112px;font-size:15px;line-height:1.4}
-.toc summary{list-style:none;pointer-events:none}
+.toc summary{list-style:none;cursor:pointer}
+.toc [open] summary{pointer-events:none}   /* свёрнуто в разметке (без прыжка на телефоне); на компьютере раскрывает site.js, без JS — нажатием */
 .toc summary::-webkit-details-marker,.toc .ch{display:none}
 .toc ol{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
 .toc li{border-bottom:1px solid var(--line)}
@@ -296,7 +297,7 @@ h1{font-size:clamp(32px,4.4vw,60px);line-height:1.05}
   .say h1,.say .body,.toc,.txt{grid-column:auto}
   .say{gap:20px}
   .toc{position:static;margin-bottom:8px}
-  .toc summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-block:1px solid var(--line);color:var(--head);pointer-events:auto;cursor:pointer}
+  .toc summary,.toc [open] summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-block:1px solid var(--line);color:var(--head);pointer-events:auto;cursor:pointer}
   .toc .ch{display:block;width:20px;height:20px}
   .toc [open] .ch{transform:rotate(180deg)}
   .toc ol{margin:0;border-top:0}
